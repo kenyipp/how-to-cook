@@ -7,6 +7,10 @@ export type Category = (typeof CATEGORIES)[number];
 export interface UiText {
   htmlLang: string;
   siteTitle: string;
+  // the longer texts shown by search engines
+  homeTitle: string;
+  homeDescription: string;
+  recipeTitleSuffix: string;
   tagline: string;
   searchLabel: string;
   searchPlaceholder: string;
@@ -31,6 +35,9 @@ export const UI: Record<Lang, UiText> = {
   en: {
     htmlLang: 'en',
     siteTitle: 'How to Cook',
+    homeTitle: 'How to Cook: Home Cooking Recipes',
+    homeDescription: 'Home cooking recipes in English and Chinese, with step-by-step method and tips: soups, chicken, beef, pork and eggs.',
+    recipeTitleSuffix: ' Recipe',
     tagline: 'My own home cooking, in English and Chinese.',
     searchLabel: 'Search recipes',
     searchPlaceholder: 'Dish or ingredient',
@@ -53,6 +60,9 @@ export const UI: Record<Lang, UiText> = {
   zh: {
     htmlLang: 'zh-Hant-HK',
     siteTitle: '家常食譜',
+    homeTitle: '家常食譜：家常菜做法',
+    homeDescription: '中英文家常菜食譜，附詳細步驟和提示：湯、雞、牛肉、豬肉和蛋。',
+    recipeTitleSuffix: '做法',
     tagline: '我自己的家常菜，中英文版本。',
     searchLabel: '搜尋食譜',
     searchPlaceholder: '菜名或材料',

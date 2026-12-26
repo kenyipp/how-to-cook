@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 
 import { LanguageSwitch } from '@/components/LanguageSwitch';
 import { isLang, LANGS, UI } from '@/lib/i18n';
+import { SITE_URL } from '@/lib/seo';
 
 import '../globals.css';
 
@@ -27,11 +28,9 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
   const { siteTitle, tagline } = UI[lang];
 
   return {
+    metadataBase: new URL(SITE_URL),
     title: { default: siteTitle, template: `%s | ${siteTitle}` },
     description: tagline,
-    icons: {
-      icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>",
-    },
   };
 }
 

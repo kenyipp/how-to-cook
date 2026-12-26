@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { DishImage } from '@/components/DishImage';
+import { JsonLd } from '@/components/JsonLd';
 import { RecipeSection } from '@/components/RecipeSection';
 import { CATALOG } from '@/lib/catalog';
 import { isLang, UI } from '@/lib/i18n';
 import { getCounts, getPhoto, getRecipe, getRecipePath } from '@/lib/recipes';
+import { getPageMetadata, getRecipeDescription, getRecipeJsonLd } from '@/lib/seo';
 
 interface RecipePageProps {
   params: Promise<{ lang: string; slug: string }>;
@@ -28,13 +30,19 @@ async function resolve(params: RecipePageProps['params']) {
 }
 
 export async function generateMetadata({ params }: RecipePageProps): Promise<Metadata> {
-  const { entry, recipe } = await resolve(params);
+  const { lang, entry, recipe } = await resolve(params);
+  const title = `${recipe.title}${UI[lang].recipeTitleSuffix}`;
+  const photo = getPhoto(entry);
 
   return {
-    title: recipe.title,
-    alternates: {
-      languages: { en: `/en/recipes/${entry.slug}`, 'zh-Hant-HK': `/zh/recipes/${entry.slug}` },
-    },
+    title,
+    ...getPageMetadata({
+      lang,
+      slug: entry.slug,
+      title,
+      description: getRecipeDescription({ entry, recipe, lang }),
+      image: photo ? { photo, alt: recipe.title } : null,
+    }),
   };
 }
 
@@ -48,13 +56,14 @@ export default async function RecipePage({ params }: RecipePageProps) {
 
   return (
     <article>
+      <JsonLd data={getRecipeJsonLd({ entry, lang, recipe, photo })} />
       <Link href={`/${lang}`} className="inline-block py-3 text-accent hover:underline">
         <span aria-hidden="true">← </span>
         {text.back}
       </Link>
 
       <header data-category={entry.category} className="tinted mt-2 overflow-hidden rounded-3xl">
-        {photo ? <DishImage photo={photo} aiLabel={text.aiPhotoLabel} wide emoji={entry.emoji} sizes="(min-width: 1024px) 1024px, 100vw" priority /> : null}
+        {photo ? <DishImage photo={photo} alt={recipe.title} aiLabel={text.aiPhotoLabel} wide emoji={entry.emoji} sizes="(min-width: 1024px) 1024px, 100vw" priority /> : null}
         <div className="flex flex-col items-center gap-5 px-5 py-8 text-center sm:flex-row sm:gap-8 sm:px-10 sm:text-left">
           {photo ? null : (
             <span aria-hidden="true" className="plate size-32 shrink-0 text-6xl">
