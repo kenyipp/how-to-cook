@@ -4,6 +4,15 @@ export type Lang = (typeof LANGS)[number];
 export const CATEGORIES = ['soups', 'poultry', 'beef', 'pork', 'eggs'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
+export const CUISINES = {
+  korean: { en: 'Korean', zh: '韓國菜' },
+  chinese: { en: 'Chinese', zh: '中菜' },
+  cantonese: { en: 'Cantonese', zh: '粵菜' },
+  hongKong: { en: 'Hong Kong', zh: '港式' },
+  thai: { en: 'Thai', zh: '泰國菜' },
+};
+export type Cuisine = keyof typeof CUISINES;
+
 export interface UiText {
   htmlLang: string;
   siteTitle: string;
@@ -23,6 +32,10 @@ export interface UiText {
   switchLabel: string;
   ingredientUnit: string;
   stepUnit: string;
+  prepTime: string;
+  cookTime: string;
+  hourUnit: string;
+  minuteUnit: string;
   pickerTitle: string;
   pickerHint: string;
   clear: string;
@@ -50,6 +63,10 @@ export const UI: Record<Lang, UiText> = {
     switchLabel: '中文',
     ingredientUnit: 'ingredients',
     stepUnit: 'steps',
+    prepTime: 'Prep about',
+    cookTime: 'Cook about',
+    hourUnit: 'hr',
+    minuteUnit: 'min',
     pickerTitle: 'What have you got?',
     pickerHint: 'Pick ingredients. Dishes that use more of them come first.',
     clear: 'Clear',
@@ -75,6 +92,10 @@ export const UI: Record<Lang, UiText> = {
     switchLabel: 'English',
     ingredientUnit: '項材料',
     stepUnit: '個步驟',
+    prepTime: '準備約',
+    cookTime: '烹調約',
+    hourUnit: '小時',
+    minuteUnit: '分鐘',
     pickerTitle: '家裡有甚麼？',
     pickerHint: '揀材料，用得越多的菜式排越前。',
     clear: '清除',
@@ -86,4 +107,11 @@ export const UI: Record<Lang, UiText> = {
 
 export function isLang(value: string): value is Lang {
   return (LANGS as readonly string[]).includes(value);
+}
+
+export function formatMinutes({ minutes, lang }: { minutes: number; lang: Lang }): string {
+  const { hourUnit, minuteUnit } = UI[lang];
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return [hours > 0 ? `${hours} ${hourUnit}` : null, rest > 0 ? `${rest} ${minuteUnit}` : null].filter(Boolean).join(' ');
 }

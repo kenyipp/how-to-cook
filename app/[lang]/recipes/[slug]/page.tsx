@@ -6,7 +6,7 @@ import { DishImage } from '@/components/DishImage';
 import { JsonLd } from '@/components/JsonLd';
 import { RecipeSection } from '@/components/RecipeSection';
 import { CATALOG } from '@/lib/catalog';
-import { isLang, UI } from '@/lib/i18n';
+import { formatMinutes, isLang, UI } from '@/lib/i18n';
 import { getCounts, getPhoto, getRecipe, getRecipePath } from '@/lib/recipes';
 import { getPageMetadata, getRecipeDescription, getRecipeJsonLd } from '@/lib/seo';
 
@@ -75,6 +75,10 @@ export default async function RecipePage({ params }: RecipePageProps) {
             <h1 className="mt-2 font-display text-3xl font-bold text-balance sm:text-5xl">{recipe.title}</h1>
             <p className="mt-3 text-sm text-muted">
               {ingredientCount} {text.ingredientUnit} · {stepCount} {text.stepUnit}
+            </p>
+            <p className="mt-1 text-sm text-muted">
+              {text.prepTime} {formatMinutes({ minutes: entry.prepMinutes, lang })} · {text.cookTime}{' '}
+              {formatMinutes({ minutes: entry.cookMinutes, lang })}
             </p>
           </div>
         </div>

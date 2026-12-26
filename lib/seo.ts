@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import type { CatalogEntry } from './catalog';
-import { LANGS, UI } from './i18n';
+import { CUISINES, LANGS, UI } from './i18n';
 import type { Lang } from './i18n';
 import { INGREDIENTS } from './ingredients';
 import type { Recipe, Step } from './parseRecipe';
@@ -75,6 +75,8 @@ function getIngredientLines({ sections }: Recipe): string[] {
 
 const toHowToStep = ({ lead, text, tip }: Step) => ({
   '@type': 'HowToStep',
+  // the bold lead of a step names it, without its closing punctuation
+  name: lead?.replace(/[.。:：]$/, ''),
   text: [lead, text, tip].filter(Boolean).join(' '),
 });
 
@@ -105,6 +107,10 @@ export function getRecipeJsonLd({ entry, recipe, lang, photo }: RecipeJsonLdInpu
         }
       : undefined,
     recipeCategory: text.categories[entry.category],
+    prepTime: `PT${entry.prepMinutes}M`,
+    cookTime: `PT${entry.cookMinutes}M`,
+    totalTime: `PT${entry.prepMinutes + entry.cookMinutes}M`,
+    recipeCuisine: CUISINES[entry.cuisine][lang],
     keywords: getMainIngredients({ entry, lang }).join(', '),
     recipeIngredient: getIngredientLines(recipe),
     recipeInstructions: recipe.sections.flatMap((section) => (section.kind === 'steps' ? section.steps.map(toHowToStep) : [])),

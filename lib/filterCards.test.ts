@@ -8,7 +8,10 @@ const CARDS: RecipeCard[] = [
   {
     slug: 'tomato-egg',
     category: 'eggs',
+    cuisine: 'chinese',
     emoji: '🍅',
+    prepMinutes: 10,
+    cookMinutes: 15,
     ingredients: ['egg', 'tomato'],
     title: 'Tomato and Egg Stir-fry',
     photo: null,
@@ -19,7 +22,10 @@ const CARDS: RecipeCard[] = [
   {
     slug: 'chicken-hotpot',
     category: 'poultry',
+    cuisine: 'chinese',
     emoji: '🐔',
+    prepMinutes: 10,
+    cookMinutes: 15,
     ingredients: ['chicken', 'onion'],
     title: 'Chicken Hot Pot',
     photo: null,
