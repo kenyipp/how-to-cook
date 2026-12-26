@@ -3,6 +3,7 @@ import type { Lang } from './i18n';
 export type IngredientId =
   | 'chicken'
   | 'beef'
+  | 'lamb'
   | 'pork'
   | 'prawn'
   | 'egg'
@@ -23,6 +24,7 @@ export interface Ingredient {
 export const INGREDIENTS: Ingredient[] = [
   { id: 'chicken', emoji: '🍗', name: { en: 'Chicken', zh: '雞' }, terms: { en: ['chicken'], zh: ['雞'] } },
   { id: 'beef', emoji: '🥩', name: { en: 'Beef', zh: '牛肉' }, terms: { en: ['beef', 'wagyu'], zh: ['牛'] } },
+  { id: 'lamb', emoji: '🐑', name: { en: 'Lamb', zh: '羊肉' }, terms: { en: ['lamb'], zh: ['羊'] } },
   { id: 'pork', emoji: '🐖', name: { en: 'Pork', zh: '豬肉' }, terms: { en: ['pork'], zh: ['豬'] } },
   { id: 'prawn', emoji: '🦐', name: { en: 'Prawns', zh: '蝦' }, terms: { en: ['prawn'], zh: ['蝦'] } },
   { id: 'egg', emoji: '🥚', name: { en: 'Eggs', zh: '雞蛋' }, terms: { en: ['eggs'], zh: ['雞蛋'] } },

@@ -13,6 +13,7 @@
 | 家禽 | 豉油雞 | [中文](poultry/soy-sauce-chicken.zh.md) / [English](poultry/soy-sauce-chicken.en.md) |
 | 牛肉 | 薯仔牛柳粒 | [中文](beef/potato-beef-cubes.zh.md) / [English](beef/potato-beef-cubes.en.md) |
 | 牛肉 | 紅酒鮮茄燉牛腩煲 | [中文](beef/red-wine-beef-brisket.zh.md) / [English](beef/red-wine-beef-brisket.en.md) |
+| 羊肉 | 枝竹羊腩煲 | [中文](lamb/lamb-brisket-pot.zh.md) / [English](lamb/lamb-brisket-pot.en.md) |
 | 豬肉 | 豬肉生菜包 | [中文](pork/pork-lettuce-wraps.zh.md) / [English](pork/pork-lettuce-wraps.en.md) |
 | 海鮮 | 冬蔭粉絲蝦煲 | [中文](seafood/tom-yum-prawn-glass-noodles.zh.md) / [English](seafood/tom-yum-prawn-glass-noodles.en.md) |
 | 蛋 | 蕃茄炒蛋 | [中文](eggs/tomato-egg.zh.md) / [English](eggs/tomato-egg.en.md) |
@@ -21,7 +22,7 @@
 
 ## 新增菜式
 
-1. 在分類資料夾加入 `<dish>.en.md` 和 `<dish>.zh.md`，格式跟現有食譜一樣。如果菜式來自其他人，在語言連結下面註明出處：中文版寫 `改編自 [名稱](https://...)`，英文版寫 `Adapted from [Name](https://...)`。
+1. 在分類資料夾加入 `<dish>.en.md` 和 `<dish>.zh.md`，格式跟現有食譜一樣。
 2. 在 `lib/catalog.ts` (包括主要材料) 和兩個 README 的列表加入該菜式。
 3. 步驟中需要計時的，在該行最後加上 `<!-- timer: 20 -->`，單位是分鐘，中英文版本都要加。多於一個就加上名稱：`<!-- timer: 雞腿 30, 原隻雞 60 -->`。時間是範圍的話，用較短的。
 4. 如有相片，存為 `public/photos/<dish>.jpg`。這個 repo 是公開的，請先移除相片的位置資料；`npm install` 會設定 commit hook，它和 `npm test` 都會檢查。AI 圖命名為 `<dish>.ai.jpg`，網站會加上標示；有真相片後會自動取代。

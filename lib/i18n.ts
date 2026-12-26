@@ -1,7 +1,7 @@
 export const LANGS = ['en', 'zh'] as const;
 export type Lang = (typeof LANGS)[number];
 
-export const CATEGORIES = ['soups', 'poultry', 'beef', 'pork', 'seafood', 'eggs'] as const;
+export const CATEGORIES = ['soups', 'poultry', 'beef', 'lamb', 'pork', 'seafood', 'eggs'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 export const CUISINES = {
@@ -27,7 +27,6 @@ export interface UiText {
   noResults: string;
   back: string;
   viewSource: string;
-  adaptedFrom: string;
   guideNote: string;
   inspiredBy: string;
   switchLabel: string;
@@ -63,7 +62,7 @@ export const UI: Record<Lang, UiText> = {
     htmlLang: 'en',
     siteTitle: 'How to Cook',
     homeTitle: 'How to Cook: Home Cooking Recipes',
-    homeDescription: 'Home cooking recipes in English and Chinese, with step-by-step method and tips: soups, chicken, beef, pork, seafood and eggs.',
+    homeDescription: 'Home cooking recipes in English and Chinese, with step-by-step method and tips: soups, chicken, beef, lamb, pork, seafood and eggs.',
     recipeTitleSuffix: ' Recipe',
     tagline: 'My own home cooking, in English and Chinese.',
     searchLabel: 'Search recipes',
@@ -72,7 +71,6 @@ export const UI: Record<Lang, UiText> = {
     noResults: 'No recipes match. Try another word or category.',
     back: 'All recipes',
     viewSource: 'View on GitHub',
-    adaptedFrom: 'Adapted from',
     guideNote: 'Times and heat are a guide. Adjust them to your stove and the size of your ingredients.',
     inspiredBy: 'Inspired by',
     switchLabel: '中文',
@@ -100,13 +98,13 @@ export const UI: Record<Lang, UiText> = {
     stopTimer: 'Stop',
     timeUp: 'Time is up. Check the food before you go on.',
     screenMaySleep: 'This browser cannot keep the screen on, so it may turn off.',
-    categories: { soups: 'Soup', poultry: 'Poultry', beef: 'Beef', pork: 'Pork', seafood: 'Seafood', eggs: 'Eggs' },
+    categories: { soups: 'Soup', poultry: 'Poultry', beef: 'Beef', lamb: 'Lamb', pork: 'Pork', seafood: 'Seafood', eggs: 'Eggs' },
   },
   zh: {
     htmlLang: 'zh-Hant-HK',
     siteTitle: '巧煮意',
     homeTitle: '巧煮意：家常菜做法',
-    homeDescription: '中英文家常菜食譜，附詳細步驟和提示：湯、雞、牛肉、豬肉、海鮮和蛋。',
+    homeDescription: '中英文家常菜食譜，附詳細步驟和提示：湯、雞、牛肉、羊肉、豬肉、海鮮和蛋。',
     recipeTitleSuffix: '做法',
     tagline: '我自己的家常菜，中英文版本。',
     searchLabel: '搜尋食譜',
@@ -115,7 +113,6 @@ export const UI: Record<Lang, UiText> = {
     noResults: '找不到食譜，試試其他字眼或分類。',
     back: '所有食譜',
     viewSource: '在 GitHub 查看',
-    adaptedFrom: '改編自',
     guideNote: '時間和火候只供參考，請按爐具和食材大小調整。',
     inspiredBy: '靈感來自',
     switchLabel: 'English',
@@ -143,7 +140,7 @@ export const UI: Record<Lang, UiText> = {
     stopTimer: '停止',
     timeUp: '時間到，請先檢查熟度再繼續。',
     screenMaySleep: '這個瀏覽器不能保持螢幕長開，螢幕可能會自動關上。',
-    categories: { soups: '湯', poultry: '家禽', beef: '牛肉', pork: '豬肉', seafood: '海鮮', eggs: '蛋' },
+    categories: { soups: '湯', poultry: '家禽', beef: '牛肉', lamb: '羊肉', pork: '豬肉', seafood: '海鮮', eggs: '蛋' },
   },
 };
 

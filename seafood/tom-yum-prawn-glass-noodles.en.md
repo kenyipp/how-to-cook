@@ -2,8 +2,6 @@
 
 English | [中文](tom-yum-prawn-glass-noodles.zh.md)
 
-Adapted from [Ricky講煮講食 on YouTube](https://www.youtube.com/watch?v=fqOxIHr87jY)
-
 ## Ingredients
 
 - 3 small packets Thai glass noodles

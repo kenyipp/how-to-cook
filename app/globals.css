@@ -12,6 +12,7 @@
   --tint-soups: #f6e3b4;
   --tint-poultry: #f9d9bd;
   --tint-beef: #f2cbc4;
+  --tint-lamb: #e3d3e6;
   --tint-pork: #dbe8c4;
   --tint-seafood: #c9e4e4;
   --tint-eggs: #ffd9a8;
@@ -29,6 +30,7 @@
     --tint-soups: #4a3c17;
     --tint-poultry: #4d3020;
     --tint-beef: #4a2421;
+    --tint-lamb: #3d2b42;
     --tint-pork: #2f3d1f;
     --tint-seafood: #1d3f42;
     --tint-eggs: #52351a;
@@ -49,6 +51,7 @@
 [data-category="soups"] { --tint: var(--tint-soups); }
 [data-category="poultry"] { --tint: var(--tint-poultry); }
 [data-category="beef"] { --tint: var(--tint-beef); }
+[data-category="lamb"] { --tint: var(--tint-lamb); }
 [data-category="pork"] { --tint: var(--tint-pork); }
 [data-category="seafood"] { --tint: var(--tint-seafood); }
 [data-category="eggs"] { --tint: var(--tint-eggs); }

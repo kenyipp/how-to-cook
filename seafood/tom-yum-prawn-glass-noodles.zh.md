@@ -2,8 +2,6 @@
 
 [English](tom-yum-prawn-glass-noodles.en.md) | 中文
 
-改編自 [YouTube：Ricky講煮講食](https://www.youtube.com/watch?v=fqOxIHr87jY)
-
 ## 材料
 
 - 泰國粉絲 3 小包

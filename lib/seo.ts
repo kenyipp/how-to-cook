@@ -98,7 +98,6 @@ export function getRecipeJsonLd({ entry, recipe, lang, photo }: RecipeJsonLdInpu
     url: absoluteUrl(getPagePath({ lang, slug: entry.slug })),
     inLanguage: text.htmlLang,
     author: AUTHOR,
-    isBasedOn: recipe.source?.url,
     image: photo
       ? {
           '@type': 'ImageObject',

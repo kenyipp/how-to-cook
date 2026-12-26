@@ -81,14 +81,6 @@ export default async function RecipePage({ params }: RecipePageProps) {
               {text.prepTime} {formatMinutes({ minutes: entry.prepMinutes, lang })} · {text.cookTime}{' '}
               {formatMinutes({ minutes: entry.cookMinutes, lang })}
             </p>
-            {recipe.source ? (
-              <p className="mt-1 text-sm text-muted">
-                {text.adaptedFrom}{' '}
-                <a href={recipe.source.url} className="underline">
-                  {recipe.source.name}
-                </a>
-              </p>
-            ) : null}
             <CookMode slug={entry.slug} lang={lang} recipe={recipe} />
           </div>
         </div>

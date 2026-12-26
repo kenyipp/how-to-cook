@@ -30,7 +30,6 @@ describe('seo', () => {
     expect(data.name).toBeTruthy();
     // a photo is optional, but one that exists must be offered
     expect(data.image?.url).toBe(photo ? `https://cook.kenyip.cc${photo.src}` : undefined);
-    expect(data.isBasedOn).toBe(recipe.source?.url);
     expect(data.recipeIngredient.length).toBeGreaterThan(0);
     expect(data.recipeInstructions.length).toBeGreaterThan(0);
     expect(JSON.stringify(data)).not.toContain('undefined');
