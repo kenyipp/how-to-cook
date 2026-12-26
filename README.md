@@ -1,4 +1,4 @@
-# Home Recipes
+# How to Cook
 
 English | [中文](README.zh.md)
 
