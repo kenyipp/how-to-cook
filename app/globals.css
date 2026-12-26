@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --bg: #faf7f2;
+  --card: #ffffff;
+  --ink: #231f1a;
+  --muted: #6b6257;
+  --line: #e6dfd4;
+  --accent: #a63d1a;
+  --shadow: rgb(60 40 20 / 0.1);
+  --tint-soups: #f6e3b4;
+  --tint-poultry: #f9d9bd;
+  --tint-beef: #f2cbc4;
+  --tint-pork: #dbe8c4;
+  --tint-eggs: #ffd9a8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17140f;
+    --card: #211d17;
+    --ink: #f3ede3;
+    --muted: #b0a696;
+    --line: #38322a;
+    --accent: #f08a5d;
+    --shadow: rgb(0 0 0 / 0.45);
+    --tint-soups: #4a3c17;
+    --tint-poultry: #4d3020;
+    --tint-beef: #4a2421;
+    --tint-pork: #2f3d1f;
+    --tint-eggs: #52351a;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: system-ui, -apple-system, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-display: ui-serif, "New York", Georgia, "Songti TC", "Noto Serif TC", PMingLiU, serif;
+}
+
+[data-category="soups"] { --tint: var(--tint-soups); }
+[data-category="poultry"] { --tint: var(--tint-poultry); }
+[data-category="beef"] { --tint: var(--tint-beef); }
+[data-category="pork"] { --tint: var(--tint-pork); }
+[data-category="eggs"] { --tint: var(--tint-eggs); }
+
+.tinted {
+  background: radial-gradient(circle at 30% 20%, var(--card), var(--tint) 75%);
+}
+
+.plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: var(--card);
+  box-shadow: 0 12px 28px var(--shadow), inset 0 0 0 8px var(--tint);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest';
+
+import { parseRecipe } from './parseRecipe';
+
+const SAMPLE = `# Test Dish
+
+English | [中文](test-dish.zh.md)
+
+## What you need
+
+- 2 eggs
+- Salt
+
+## Method
+
+1. **Beat the eggs** with salt.
+2. Fry them.
+
+## The herbs
+
+| Herb | Amount |
+|---|---|
+| Jujube | 4 g |
+`;
+
+describe('parseRecipe', () => {
+  it('reads the title and leaves out the language link line', () => {
+    const recipe = parseRecipe(SAMPLE);
+
+    expect(recipe.title).toBe('Test Dish');
+    expect(JSON.stringify(recipe)).not.toContain('.md');
+  });
+
+  it('reads each kind of section, in file order', () => {
+    expect(parseRecipe(SAMPLE).sections).toEqual([
+      { heading: 'What you need', kind: 'checklist', items: ['2 eggs', 'Salt'] },
+      {
+        heading: 'Method',
+        kind: 'steps',
+        steps: [{ lead: 'Beat the eggs', text: 'with salt.' }, { text: 'Fry them.' }],
+      },
+      { heading: 'The herbs', kind: 'table', columns: ['Herb', 'Amount'], rows: [['Jujube', '4 g']] },
+    ]);
+  });
+
+  it('separates the tip written in italics at the end of a step', () => {
+    const [method] = parseRecipe('# Dish\n\n## Method\n\n1. **Sear.** Brown the beef. _Tip: do not crowd the pan._\n').sections;
+
+    expect(method).toMatchObject({
+      steps: [{ lead: 'Sear.', text: 'Brown the beef.', tip: 'Tip: do not crowd the pan.' }],
+    });
+  });
+
+  it('throws when there is no title', () => {
+    expect(() => parseRecipe('## Method\n\n1. Cook.\n')).toThrow('title');
+  });
+
+  it('throws on an empty section', () => {
+    expect(() => parseRecipe('# Dish\n\n## Method\n')).toThrow('Method');
+  });
+
+  it('throws on a line it does not understand, instead of dropping it', () => {
+    expect(() => parseRecipe('# Dish\n\n## Method\n\n1. Cook.\nstray text\n')).toThrow('stray text');
+  });
+
+  it('throws on a table row with the wrong number of cells', () => {
+    expect(() => parseRecipe('# Dish\n\n## Herbs\n\n| A | B |\n|---|---|\n| only one |\n')).toThrow('only one');
+  });
+});

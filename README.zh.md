@@ -16,6 +16,20 @@
 
 時間和火候只供參考，請按爐具和食材大小調整。
 
+## 新增菜式
+
+1. 在分類資料夾加入 `<dish>.en.md` 和 `<dish>.zh.md`，格式跟現有食譜一樣。
+2. 在 `lib/catalog.ts` (包括主要材料) 和兩個 README 的列表加入該菜式。
+3. 如有相片，存為 `public/photos/<dish>.jpg`。這個 repo 是公開的，請先移除相片的位置資料。AI 圖命名為 `<dish>.ai.jpg`，網站會加上標示；有真相片後會自動取代。
+4. 執行 `npm test`，檢查中英文版本的材料和步驟數目是否一致。
+
+## 在本機執行網站
+
+```bash
+npm install
+npm run dev
+```
+
 ## 靈感來源
 
 參考自 [HowToCook 程序员做饭指南](https://github.com/Anduin2017/HowToCook)。

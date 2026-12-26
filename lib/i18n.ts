@@ -1,0 +1,79 @@
+export const LANGS = ['en', 'zh'] as const;
+export type Lang = (typeof LANGS)[number];
+
+export const CATEGORIES = ['soups', 'poultry', 'beef', 'pork', 'eggs'] as const;
+export type Category = (typeof CATEGORIES)[number];
+
+export interface UiText {
+  htmlLang: string;
+  siteTitle: string;
+  tagline: string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  all: string;
+  noResults: string;
+  back: string;
+  viewSource: string;
+  guideNote: string;
+  inspiredBy: string;
+  switchLabel: string;
+  ingredientUnit: string;
+  stepUnit: string;
+  pickerTitle: string;
+  pickerHint: string;
+  clear: string;
+  uses: string;
+  aiPhotoLabel: string;
+  categories: Record<Category, string>;
+}
+
+export const UI: Record<Lang, UiText> = {
+  en: {
+    htmlLang: 'en',
+    siteTitle: 'How to Cook',
+    tagline: 'My own home cooking, in English and Chinese.',
+    searchLabel: 'Search recipes',
+    searchPlaceholder: 'Dish or ingredient',
+    all: 'All',
+    noResults: 'No recipes match. Try another word or category.',
+    back: 'All recipes',
+    viewSource: 'View on GitHub',
+    guideNote: 'Times and heat are a guide. Adjust them to your stove and the size of your ingredients.',
+    inspiredBy: 'Inspired by',
+    switchLabel: '中文',
+    ingredientUnit: 'ingredients',
+    stepUnit: 'steps',
+    pickerTitle: 'What have you got?',
+    pickerHint: 'Pick ingredients. Dishes that use more of them come first.',
+    clear: 'Clear',
+    uses: 'Uses',
+    aiPhotoLabel: 'AI illustration',
+    categories: { soups: 'Soup', poultry: 'Poultry', beef: 'Beef', pork: 'Pork', eggs: 'Eggs' },
+  },
+  zh: {
+    htmlLang: 'zh-Hant-HK',
+    siteTitle: '家常食譜',
+    tagline: '我自己的家常菜，中英文版本。',
+    searchLabel: '搜尋食譜',
+    searchPlaceholder: '菜名或材料',
+    all: '全部',
+    noResults: '找不到食譜，試試其他字眼或分類。',
+    back: '所有食譜',
+    viewSource: '在 GitHub 查看',
+    guideNote: '時間和火候只供參考，請按爐具和食材大小調整。',
+    inspiredBy: '靈感來自',
+    switchLabel: 'English',
+    ingredientUnit: '項材料',
+    stepUnit: '個步驟',
+    pickerTitle: '家裡有甚麼？',
+    pickerHint: '揀材料，用得越多的菜式排越前。',
+    clear: '清除',
+    uses: '用到',
+    aiPhotoLabel: 'AI 示意圖',
+    categories: { soups: '湯', poultry: '家禽', beef: '牛肉', pork: '豬肉', eggs: '蛋' },
+  },
+};
+
+export function isLang(value: string): value is Lang {
+  return (LANGS as readonly string[]).includes(value);
+}

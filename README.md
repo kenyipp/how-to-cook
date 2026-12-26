@@ -16,6 +16,20 @@ My own home cooking, written up in English and Chinese.
 
 Times and heat are a guide. Adjust them to your stove and the size of your ingredients.
 
+## Adding a dish
+
+1. Add `<dish>.en.md` and `<dish>.zh.md` to a category folder, laid out like the existing ones.
+2. Add the dish to `lib/catalog.ts`, with its main ingredients, and to the tables in both READMEs.
+3. Optional: add a photo as `public/photos/<dish>.jpg`. Remove its location data first, because this repo is public. An AI picture goes in as `<dish>.ai.jpg` and is labelled on the site; a real photo replaces it.
+4. Run `npm test`. It checks that both languages have the same ingredients and steps.
+
+## Running the website
+
+```bash
+npm install
+npm run dev
+```
+
 ## Inspiration
 
 Inspired by [HowToCook](https://github.com/Anduin2017/HowToCook), a programmer's guide to cooking at home.
