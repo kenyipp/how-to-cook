@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -34,16 +35,29 @@ export function getRecipe({ entry, lang }: { entry: CatalogEntry; lang: Lang }):
   }
 }
 
-const isPublicFile = (file: string) => fs.existsSync(path.join(process.cwd(), 'public', file));
+// changes with the picture itself, so a replaced picture is not hidden behind a cached copy of the old one
+export function getPhotoVersion(content: Uint8Array): string {
+  return createHash('sha256').update(content).digest('hex').slice(0, 12);
+}
+
+function readPhoto(name: string): Uint8Array | null {
+  const file = path.join(process.cwd(), 'public/photos', name);
+  return fs.existsSync(file) ? fs.readFileSync(file) : null;
+}
 
 // a real photo wins, so adding <slug>.jpg is enough to retire the AI picture and its label
-export function getPhoto({ slug, exists = isPublicFile }: { slug: string; exists?: (file: string) => boolean }): Photo | null {
+export function getPhoto({ slug, read = readPhoto }: { slug: string; read?: (name: string) => Uint8Array | null }): Photo | null {
   const candidates = [
-    { file: `photos/${slug}.jpg`, isAi: false },
-    { file: `photos/${slug}.ai.jpg`, isAi: true },
+    { name: `${slug}.jpg`, isAi: false },
+    { name: `${slug}.ai.jpg`, isAi: true },
   ];
-  const found = candidates.find(({ file }) => exists(file));
-  return found ? { src: `/${found.file}`, isAi: found.isAi } : null;
+  for (const { name, isAi } of candidates) {
+    const content = read(name);
+    if (content) {
+      return { src: `/photos/${getPhotoVersion(content)}/${name}`, isAi };
+    }
+  }
+  return null;
 }
 
 function getSearchText(entry: CatalogEntry): string {

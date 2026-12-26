@@ -116,20 +116,32 @@ describe('getCards', () => {
 });
 
 describe('getPhoto', () => {
-  const withFiles = (...files: string[]) => getPhoto({ slug: 'tomato-egg', exists: (file) => files.includes(file) });
+  const withFiles = (files: Record<string, string>) =>
+    getPhoto({ slug: 'tomato-egg', read: (name) => (name in files ? new TextEncoder().encode(files[name]) : null) });
 
   it('returns nothing when there is no picture', () => {
-    expect(withFiles()).toBeNull();
+    expect(withFiles({})).toBeNull();
   });
 
   it('marks an AI picture so the page can label it', () => {
-    expect(withFiles('photos/tomato-egg.ai.jpg')).toEqual({ src: '/photos/tomato-egg.ai.jpg', isAi: true });
+    expect(withFiles({ 'tomato-egg.ai.jpg': 'ai' })).toEqual({
+      src: expect.stringMatching(/^\/photos\/[0-9a-f]{12}\/tomato-egg\.ai\.jpg$/),
+      isAi: true,
+    });
   });
 
   it('prefers a real photo over the AI picture', () => {
-    expect(withFiles('photos/tomato-egg.ai.jpg', 'photos/tomato-egg.jpg')).toEqual({
-      src: '/photos/tomato-egg.jpg',
+    expect(withFiles({ 'tomato-egg.ai.jpg': 'ai', 'tomato-egg.jpg': 'real' })).toEqual({
+      src: expect.stringMatching(/^\/photos\/[0-9a-f]{12}\/tomato-egg\.jpg$/),
       isAi: false,
     });
+  });
+
+  // a picture replaced under the same name kept showing the old one from the image cache
+  it('gives a replaced picture a new address, and an unchanged one the same address', () => {
+    const before = withFiles({ 'tomato-egg.ai.jpg': 'old' })?.src;
+
+    expect(withFiles({ 'tomato-egg.ai.jpg': 'new' })?.src).not.toBe(before);
+    expect(withFiles({ 'tomato-egg.ai.jpg': 'old' })?.src).toBe(before);
   });
 });
