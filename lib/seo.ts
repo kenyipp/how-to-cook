@@ -4,6 +4,7 @@ import type { CatalogEntry } from './catalog';
 import { CUISINES, LANGS, UI } from './i18n';
 import type { Lang } from './i18n';
 import { INGREDIENTS } from './ingredients';
+import { getStepName } from './parseRecipe';
 import type { Recipe, Step } from './parseRecipe';
 import { getCounts } from './recipes';
 import type { Photo } from './recipes';
@@ -73,11 +74,10 @@ function getIngredientLines({ sections }: Recipe): string[] {
   });
 }
 
-const toHowToStep = ({ lead, text, tip }: Step) => ({
+const toHowToStep = (step: Step) => ({
   '@type': 'HowToStep',
-  // the bold lead of a step names it, without its closing punctuation
-  name: lead?.replace(/[.。:：]$/, ''),
-  text: [lead, text, tip].filter(Boolean).join(' '),
+  name: getStepName(step),
+  text: [step.lead, step.text, step.tip].filter(Boolean).join(' '),
 });
 
 interface RecipeJsonLdInput {

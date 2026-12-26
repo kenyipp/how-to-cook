@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 
 import { LanguageSwitch } from '@/components/LanguageSwitch';
+import { TimerAlarm } from '@/components/TimerAlarm';
+import { TimerBar } from '@/components/TimerBar';
 import { isLang, LANGS, UI } from '@/lib/i18n';
 import { SITE_URL } from '@/lib/seo';
 
@@ -44,6 +46,10 @@ export default async function RootLayout({ children, params }: LayoutProps) {
   return (
     <html lang={text.htmlLang}>
       <body className="min-h-dvh font-sans antialiased">
+        <TimerAlarm />
+        <div className="sticky top-0 z-10">
+          <TimerBar lang={lang} />
+        </div>
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <header className="flex items-center justify-between gap-4 py-5">
             <Link href={`/${lang}`} className="text-lg font-bold">

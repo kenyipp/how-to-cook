@@ -22,8 +22,9 @@ Times and heat are a guide. Adjust them to your stove and the size of your ingre
 
 1. Add `<dish>.en.md` and `<dish>.zh.md` to a category folder, laid out like the existing ones.
 2. Add the dish to `lib/catalog.ts`, with its main ingredients, and to the tables in both READMEs.
-3. Optional: add a photo as `public/photos/<dish>.jpg`. Remove its location data first, because this repo is public; a commit hook, set up by `npm install`, and `npm test` both check this. An AI picture goes in as `<dish>.ai.jpg` and is labelled on the site; a real photo replaces it.
-4. Run `npm test`. It checks that both languages have the same ingredients and steps.
+3. Where a step has a time worth counting, end its line with `<!-- timer: 20 -->`, in minutes, in both languages. Label them if there are several: `<!-- timer: Legs 30, Whole chicken 60 -->`. For a range, use the shorter time.
+4. Optional: add a photo as `public/photos/<dish>.jpg`. Remove its location data first, because this repo is public; a commit hook, set up by `npm install`, and `npm test` both check this. An AI picture goes in as `<dish>.ai.jpg` and is labelled on the site; a real photo replaces it.
+5. Run `npm test`. It checks that both languages have the same ingredients, steps and timers.
 
 ## Running the website
 

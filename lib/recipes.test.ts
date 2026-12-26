@@ -43,6 +43,33 @@ describe('recipe files', () => {
   });
 });
 
+describe('step timers', () => {
+  const stepsOf = ({ entry, lang }: { entry: (typeof CATALOG)[number]; lang: (typeof LANGS)[number] }) =>
+    getRecipe({ entry, lang }).sections.flatMap((section) => (section.kind === 'steps' ? section.steps : []));
+
+  it.each(CATALOG)('$slug has the same timers in both languages', (entry) => {
+    const [en, zh] = LANGS.map((lang) => stepsOf({ entry, lang }).map(({ timers = [] }) => timers.map(({ minutes }) => minutes)));
+
+    expect(en.flat().length).toBeGreaterThan(0);
+    expect(zh).toEqual(en);
+  });
+
+  it.each(CATALOG.flatMap((entry) => LANGS.map((lang) => ({ slug: entry.slug, entry, lang }))))(
+    '$slug ($lang) only times what its steps say, and labels timers that share a step',
+    ({ entry, lang }) => {
+      for (const { text, timers = [] } of stepsOf({ entry, lang })) {
+        const written = [...text.matchAll(/([\d.]+)(?: to \d+| 至 \d+)? ?(minute|hour|分鐘|小時)/g)].map(
+          ([, amount, unit]) => Number(amount) * (unit === 'hour' || unit === '小時' ? 60 : 1),
+        );
+        for (const { minutes, label } of timers) {
+          expect(written).toContain(minutes);
+          expect(timers.length === 1 || Boolean(label)).toBe(true);
+        }
+      }
+    },
+  );
+});
+
 describe('ingredient tags', () => {
   const tags = CATALOG.flatMap((entry) => entry.ingredients.map((id) => ({ slug: entry.slug, id, entry })));
 

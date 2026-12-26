@@ -41,6 +41,19 @@ export interface UiText {
   clear: string;
   uses: string;
   aiPhotoLabel: string;
+  startCooking: string;
+  continueCooking: string;
+  close: string;
+  previous: string;
+  next: string;
+  finish: string;
+  ingredients: string;
+  backToStep: string;
+  startTimer: string;
+  addMinute: string;
+  stopTimer: string;
+  timeUp: string;
+  screenMaySleep: string;
   categories: Record<Category, string>;
 }
 
@@ -72,6 +85,19 @@ export const UI: Record<Lang, UiText> = {
     clear: 'Clear',
     uses: 'Uses',
     aiPhotoLabel: 'AI illustration',
+    startCooking: 'Start cooking',
+    continueCooking: 'Continue from step',
+    close: 'Close',
+    previous: 'Back',
+    next: 'Next',
+    finish: 'Finish',
+    ingredients: 'Ingredients',
+    backToStep: 'Back to step',
+    startTimer: 'Start',
+    addMinute: '+1 min',
+    stopTimer: 'Stop',
+    timeUp: 'Time is up. Check the food before you go on.',
+    screenMaySleep: 'This browser cannot keep the screen on, so it may turn off.',
     categories: { soups: 'Soup', poultry: 'Poultry', beef: 'Beef', pork: 'Pork', eggs: 'Eggs' },
   },
   zh: {
@@ -101,6 +127,19 @@ export const UI: Record<Lang, UiText> = {
     clear: '清除',
     uses: '用到',
     aiPhotoLabel: 'AI 示意圖',
+    startCooking: '開始煮',
+    continueCooking: '繼續步驟',
+    close: '關閉',
+    previous: '上一步',
+    next: '下一步',
+    finish: '完成',
+    ingredients: '材料',
+    backToStep: '返回步驟',
+    startTimer: '開始',
+    addMinute: '+1 分鐘',
+    stopTimer: '停止',
+    timeUp: '時間到，請先檢查熟度再繼續。',
+    screenMaySleep: '這個瀏覽器不能保持螢幕長開，螢幕可能會自動關上。',
     categories: { soups: '湯', poultry: '家禽', beef: '牛肉', pork: '豬肉', eggs: '蛋' },
   },
 };

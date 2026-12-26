@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { CookMode } from '@/components/CookMode';
 import { DishImage } from '@/components/DishImage';
 import { JsonLd } from '@/components/JsonLd';
 import { RecipeSection } from '@/components/RecipeSection';
@@ -80,6 +81,7 @@ export default async function RecipePage({ params }: RecipePageProps) {
               {text.prepTime} {formatMinutes({ minutes: entry.prepMinutes, lang })} · {text.cookTime}{' '}
               {formatMinutes({ minutes: entry.cookMinutes, lang })}
             </p>
+            <CookMode slug={entry.slug} lang={lang} recipe={recipe} />
           </div>
         </div>
       </header>

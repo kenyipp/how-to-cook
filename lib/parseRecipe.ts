@@ -1,7 +1,14 @@
+export interface StepTimer {
+  // tells timers apart when one step has several
+  label?: string;
+  minutes: number;
+}
+
 export interface Step {
   lead?: string;
   text: string;
   tip?: string;
+  timers?: StepTimer[];
 }
 
 export type Section =
@@ -22,6 +29,9 @@ const LANGUAGE_LINK = /\]\([^)]+\.(en|zh)\.md\)/;
 const BOLD_LEAD = /^\*\*(.+?)\*\*\s*(.*)$/;
 // an italic run at the end of a step, e.g. `_Keep it at a simmer._`, so it also reads well on GitHub
 const TIP = /\s+_([^_]+)_$/;
+// a comment at the very end of a step, e.g. `<!-- timer: Legs 30, Whole chicken 60 -->`, in minutes; GitHub does not show it
+const TIMERS = /\s*<!-- timer: (.+) -->$/;
+const TIMER = /^(?:(.+) )?([1-9]\d*)$/;
 
 function capture(line: string, pattern: RegExp, heading: string): string {
   const match = line.match(pattern);
@@ -31,12 +41,29 @@ function capture(line: string, pattern: RegExp, heading: string): string {
   return match[1];
 }
 
-function parseStep(content: string): Step {
+function parseTimer(source: string): StepTimer {
+  const match = source.trim().match(TIMER);
+  if (!match) {
+    throw new Error(`Unexpected timer: ${source}`);
+  }
+  const [, label, minutes] = match;
+  return label ? { label, minutes: Number(minutes) } : { minutes: Number(minutes) };
+}
+
+// the bold lead of a step names it, without its closing punctuation
+export const getStepName = ({ lead }: Step) => lead?.replace(/[.。:：]$/, '');
+
+function parseStep(line: string): Step {
+  const timers = line.match(TIMERS)?.[1].split(',').map(parseTimer);
+  const content = line.replace(TIMERS, '');
+  if (content.includes('<!--')) {
+    throw new Error(`Unexpected comment in step: ${line}`);
+  }
   const tip = content.match(TIP)?.[1];
   const body = content.replace(TIP, '');
   const match = body.match(BOLD_LEAD);
   const step = match ? { lead: match[1], text: match[2] } : { text: body };
-  return tip ? { ...step, tip } : step;
+  return { ...step, ...(tip ? { tip } : {}), ...(timers ? { timers } : {}) };
 }
 
 function parseSection(heading: string, lines: string[]): Section {

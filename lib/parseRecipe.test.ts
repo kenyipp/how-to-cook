@@ -51,6 +51,21 @@ describe('parseRecipe', () => {
     });
   });
 
+  it('reads the timers written as a comment after the tip', () => {
+    const [method] = parseRecipe('# Dish\n\n## Method\n\n1. **Cook.** Simmer. _Skim it._ <!-- timer: Legs 30, Whole chicken 60 -->\n2. Rest. <!-- timer: 5 -->\n').sections;
+
+    expect(method).toMatchObject({
+      steps: [
+        { text: 'Simmer.', tip: 'Skim it.', timers: [{ label: 'Legs', minutes: 30 }, { label: 'Whole chicken', minutes: 60 }] },
+        { text: 'Rest.', timers: [{ minutes: 5 }] },
+      ],
+    });
+  });
+
+  it.each(['<!-- timer: soon -->', '<!-- timer: 0 -->', '<!-- timers: 5 -->'])('throws on %s, instead of showing or dropping it', (comment) => {
+    expect(() => parseRecipe(`# Dish\n\n## Method\n\n1. Rest. ${comment}\n`)).toThrow('Unexpected');
+  });
+
   it('throws when there is no title', () => {
     expect(() => parseRecipe('## Method\n\n1. Cook.\n')).toThrow('title');
   });
