@@ -41,6 +41,12 @@ describe('recipe files', () => {
     expect(en.length).toBeGreaterThan(0);
     expect(zh).toEqual(en);
   });
+
+  it.each(CATALOG)('$slug credits the same source in both languages', (entry) => {
+    const [en, zh] = LANGS.map((lang) => getRecipe({ entry, lang }).source?.url);
+
+    expect(zh).toEqual(en);
+  });
 });
 
 describe('step timers', () => {

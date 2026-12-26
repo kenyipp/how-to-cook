@@ -31,6 +31,17 @@ describe('parseRecipe', () => {
     expect(JSON.stringify(recipe)).not.toContain('.md');
   });
 
+  it.each(['Adapted from', '改編自'])('reads the source written as "%s"', (label) => {
+    const recipe = parseRecipe(`# Dish\n\n${label} [A cook](https://example.com/watch?v=1)\n\n## Method\n\n1. Fry.\n`);
+
+    expect(recipe.source).toEqual({ name: 'A cook', url: 'https://example.com/watch?v=1' });
+    expect(parseRecipe(SAMPLE).source).toBeUndefined();
+  });
+
+  it('rejects a source that is not an https link', () => {
+    expect(() => parseRecipe('# Dish\n\nAdapted from [A cook](javascript:void)\n\n## Method\n\n1. Fry.\n')).toThrow('Unexpected line');
+  });
+
   it('reads each kind of section, in file order', () => {
     expect(parseRecipe(SAMPLE).sections).toEqual([
       { heading: 'What you need', kind: 'checklist', items: ['2 eggs', 'Salt'] },

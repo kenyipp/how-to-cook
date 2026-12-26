@@ -16,8 +16,15 @@ export type Section =
   | { heading: string; kind: 'steps'; steps: Step[] }
   | { heading: string; kind: 'table'; columns: string[]; rows: string[][] };
 
+export interface RecipeSource {
+  name: string;
+  url: string;
+}
+
 export interface Recipe {
   title: string;
+  // where the dish came from, when it is not my own
+  source?: RecipeSource;
   sections: Section[];
 }
 
@@ -26,6 +33,7 @@ const NUMBERED_ITEM = /^\d+\. (.+)$/;
 const TABLE_ROW = /^\|(.+)\|$/;
 const TABLE_DIVIDER = /^\|[\s|:-]+\|$/;
 const LANGUAGE_LINK = /\]\([^)]+\.(en|zh)\.md\)/;
+const SOURCE = /^(?:Adapted from|改編自) \[([^\]]+)\]\((https:\/\/[^\s)]+)\)$/;
 const BOLD_LEAD = /^\*\*(.+?)\*\*\s*(.*)$/;
 // an italic run at the end of a step, e.g. `_Keep it at a simmer._`, so it also reads well on GitHub
 const TIP = /\s+_([^_]+)_$/;
@@ -113,13 +121,17 @@ export function parseRecipe(markdown: string): Recipe {
     throw new Error('Recipe must start with a "# " title');
   }
 
+  let source: RecipeSource | undefined;
   const groups: { heading: string; lines: string[] }[] = [];
   for (const line of rest) {
     const current = groups.at(-1);
+    const credit = current ? null : line.match(SOURCE);
     if (line.startsWith('## ')) {
       groups.push({ heading: line.slice(3), lines: [] });
     } else if (current) {
       current.lines.push(line);
+    } else if (credit) {
+      source = { name: credit[1], url: credit[2] };
     } else if (!LANGUAGE_LINK.test(line)) {
       throw new Error(`Unexpected line before the first section: ${line}`);
     }
@@ -127,6 +139,7 @@ export function parseRecipe(markdown: string): Recipe {
 
   return {
     title: titleLine.slice(2),
+    ...(source ? { source } : {}),
     sections: groups.map((group) => parseSection(group.heading, group.lines)),
   };
 }

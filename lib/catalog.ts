@@ -20,5 +20,6 @@ export const CATALOG: CatalogEntry[] = [
   { slug: 'potato-beef-cubes', category: 'beef', cuisine: 'hongKong', emoji: '🥩', prepMinutes: 25, cookMinutes: 15, ingredients: ['beef', 'potato', 'onion'] },
   { slug: 'red-wine-beef-brisket', category: 'beef', cuisine: 'hongKong', emoji: '🍷', prepMinutes: 20, cookMinutes: 155, ingredients: ['beef', 'potato', 'tomato', 'daikon'] },
   { slug: 'pork-lettuce-wraps', category: 'pork', cuisine: 'thai', emoji: '🥬', prepMinutes: 20, cookMinutes: 10, ingredients: ['pork', 'lettuce'] },
+  { slug: 'tom-yum-prawn-glass-noodles', category: 'seafood', cuisine: 'thai', emoji: '🦐', prepMinutes: 25, cookMinutes: 30, ingredients: ['prawn', 'pork'] },
   { slug: 'tomato-egg', category: 'eggs', cuisine: 'chinese', emoji: '🍅', prepMinutes: 10, cookMinutes: 15, ingredients: ['egg', 'tomato'] },
 ];

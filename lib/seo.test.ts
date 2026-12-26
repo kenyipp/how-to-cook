@@ -23,10 +23,14 @@ describe('seo', () => {
   });
 
   it.each(pages)('gives $name the fields a recipe result needs', ({ entry, lang }) => {
-    const data = getRecipeJsonLd({ entry, lang, recipe: getRecipe({ entry, lang }), photo: getPhoto(entry) });
+    const recipe = getRecipe({ entry, lang });
+    const photo = getPhoto(entry);
+    const data = getRecipeJsonLd({ entry, lang, recipe, photo });
 
     expect(data.name).toBeTruthy();
-    expect(data.image?.url).toMatch(/^https:\/\/cook\.kenyip\.cc\/photos\//);
+    // a photo is optional, but one that exists must be offered
+    expect(data.image?.url).toBe(photo ? `https://cook.kenyip.cc${photo.src}` : undefined);
+    expect(data.isBasedOn).toBe(recipe.source?.url);
     expect(data.recipeIngredient.length).toBeGreaterThan(0);
     expect(data.recipeInstructions.length).toBeGreaterThan(0);
     expect(JSON.stringify(data)).not.toContain('undefined');

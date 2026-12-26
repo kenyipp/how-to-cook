@@ -4,6 +4,7 @@ export type IngredientId =
   | 'chicken'
   | 'beef'
   | 'pork'
+  | 'prawn'
   | 'egg'
   | 'potato'
   | 'tomato'
@@ -23,6 +24,7 @@ export const INGREDIENTS: Ingredient[] = [
   { id: 'chicken', emoji: '🍗', name: { en: 'Chicken', zh: '雞' }, terms: { en: ['chicken'], zh: ['雞'] } },
   { id: 'beef', emoji: '🥩', name: { en: 'Beef', zh: '牛肉' }, terms: { en: ['beef', 'wagyu'], zh: ['牛'] } },
   { id: 'pork', emoji: '🐖', name: { en: 'Pork', zh: '豬肉' }, terms: { en: ['pork'], zh: ['豬'] } },
+  { id: 'prawn', emoji: '🦐', name: { en: 'Prawns', zh: '蝦' }, terms: { en: ['prawn'], zh: ['蝦'] } },
   { id: 'egg', emoji: '🥚', name: { en: 'Eggs', zh: '雞蛋' }, terms: { en: ['eggs'], zh: ['雞蛋'] } },
   { id: 'potato', emoji: '🥔', name: { en: 'Potato', zh: '薯仔' }, terms: { en: ['potato'], zh: ['薯'] } },
   { id: 'tomato', emoji: '🍅', name: { en: 'Tomato', zh: '蕃茄' }, terms: { en: ['tomato'], zh: ['蕃茄'] } },
