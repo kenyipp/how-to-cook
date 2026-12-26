@@ -98,7 +98,7 @@ export const UI: Record<Lang, UiText> = {
     stopTimer: 'Stop',
     timeUp: 'Time is up. Check the food before you go on.',
     screenMaySleep: 'This browser cannot keep the screen on, so it may turn off.',
-    categories: { soups: 'Soup', poultry: 'Poultry', beef: 'Beef', lamb: 'Lamb', pork: 'Pork', seafood: 'Seafood', eggs: 'Eggs' },
+    categories: { soups: 'Soup', poultry: 'Chicken', beef: 'Beef', lamb: 'Lamb', pork: 'Pork', seafood: 'Seafood', eggs: 'Eggs' },
   },
   zh: {
     htmlLang: 'zh-Hant-HK',
@@ -140,7 +140,7 @@ export const UI: Record<Lang, UiText> = {
     stopTimer: '停止',
     timeUp: '時間到，請先檢查熟度再繼續。',
     screenMaySleep: '這個瀏覽器不能保持螢幕長開，螢幕可能會自動關上。',
-    categories: { soups: '湯', poultry: '家禽', beef: '牛肉', lamb: '羊肉', pork: '豬肉', seafood: '海鮮', eggs: '蛋' },
+    categories: { soups: '湯', poultry: '雞肉', beef: '牛肉', lamb: '羊肉', pork: '豬肉', seafood: '海鮮', eggs: '蛋' },
   },
 };
 
