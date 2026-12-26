@@ -4,6 +4,8 @@
 
 我自己的家常菜，中英文版本。
 
+網站：https://cook.kenyip.cc
+
 | 分類 | 菜式 | 食譜 |
 |---|---|---|
 | 湯 | 參雞湯 | [中文](soups/samgyetang.zh.md) / [English](soups/samgyetang.en.md) |
