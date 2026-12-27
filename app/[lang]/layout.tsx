@@ -1,9 +1,10 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 
 import { LanguageSwitch } from '@/components/LanguageSwitch';
+import { ServiceWorker } from '@/components/ServiceWorker';
 import { TimerAlarm } from '@/components/TimerAlarm';
 import { TimerBar } from '@/components/TimerBar';
 import { isLang, LANGS, UI } from '@/lib/i18n';
@@ -17,6 +18,14 @@ interface LayoutProps {
 }
 
 export const dynamicParams = false;
+
+// matches --bg in globals.css
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#faf7f2' },
+    { media: '(prefers-color-scheme: dark)', color: '#17140f' },
+  ],
+};
 
 export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
@@ -33,6 +42,8 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     metadataBase: new URL(SITE_URL),
     title: { default: siteTitle, template: `%s | ${siteTitle}` },
     description: tagline,
+    manifest: `/${lang}/manifest.webmanifest`,
+    appleWebApp: { capable: true, title: siteTitle },
   };
 }
 
@@ -46,6 +57,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
   return (
     <html lang={text.htmlLang}>
       <body className="min-h-dvh font-sans antialiased">
+        <ServiceWorker />
         <TimerAlarm />
         <div className="sticky top-0 z-10">
           <TimerBar lang={lang} />

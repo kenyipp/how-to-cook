@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { InstallApp } from '@/components/InstallApp';
 import { JsonLd } from '@/components/JsonLd';
 import { RecipeBrowser } from '@/components/RecipeBrowser';
 import { isLang, UI } from '@/lib/i18n';
@@ -45,6 +46,7 @@ export default async function HomePage({ params }: HomePageProps) {
         <h1 className="font-display text-5xl font-bold sm:text-6xl">{siteTitle}</h1>
         <p className="mt-3 text-lg text-muted">{tagline}</p>
       </div>
+      <InstallApp lang={lang} />
       <RecipeBrowser cards={cards} lang={lang} />
     </>
   );

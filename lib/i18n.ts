@@ -54,6 +54,9 @@ export interface UiText {
   stopTimer: string;
   timeUp: string;
   screenMaySleep: string;
+  install: string;
+  installOffer: string;
+  installIos: string;
   categories: Record<Category, string>;
 }
 
@@ -98,6 +101,9 @@ export const UI: Record<Lang, UiText> = {
     stopTimer: 'Stop',
     timeUp: 'Time is up. Check the food before you go on.',
     screenMaySleep: 'This browser cannot keep the screen on, so it may turn off.',
+    install: 'Install',
+    installOffer: 'Add the recipes to your home screen. They work without a connection too.',
+    installIos: 'To keep the recipes on your phone, tap Share, then Add to Home Screen. They work without a connection too.',
     categories: { soups: 'Soup', poultry: 'Chicken', beef: 'Beef', lamb: 'Lamb', pork: 'Pork', seafood: 'Seafood', eggs: 'Eggs' },
   },
   zh: {
@@ -140,6 +146,9 @@ export const UI: Record<Lang, UiText> = {
     stopTimer: '停止',
     timeUp: '時間到，請先檢查熟度再繼續。',
     screenMaySleep: '這個瀏覽器不能保持螢幕長開，螢幕可能會自動關上。',
+    install: '安裝',
+    installOffer: '將食譜加到主畫面，沒有網絡也可以看。',
+    installIos: '按「分享」，再按「加入主畫面」，沒有網絡也可以看食譜。',
     categories: { soups: '湯', poultry: '雞肉', beef: '牛肉', lamb: '羊肉', pork: '豬肉', seafood: '海鮮', eggs: '蛋' },
   },
 };

@@ -35,6 +35,10 @@ npm install
 npm run dev
 ```
 
+## Install and offline use
+
+The site is a progressive web app: it can be added to a phone's home screen, and after one visit every recipe and photo works without a connection. The service worker is built by `app/sw.js` from the catalog, so a new dish needs nothing extra.
+
 ## Recipes for the mobile app
 
 Each deploy also builds [`/app/v1/recipes.json`](https://cook.kenyip.cc/app/v1/recipes.json): every dish in both languages, with its timers and picture. Only add fields to it. A change that would break installed apps goes in a new `v2` beside it.
