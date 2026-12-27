@@ -9,6 +9,7 @@ Website: https://cook.kenyip.cc
 | Category | Dish | Recipe |
 |---|---|---|
 | Soup | Samgyetang (Korean Ginseng Chicken Soup) | [English](soups/samgyetang.en.md) / [中文](soups/samgyetang.zh.md) |
+| Soup | White Pepper Pork Stomach and Chicken Soup | [English](soups/pepper-pork-stomach-chicken-soup.en.md) / [中文](soups/pepper-pork-stomach-chicken-soup.zh.md) |
 | Chicken | Chongqing Spicy Chicken Pot | [English](poultry/chicken-hotpot.en.md) / [中文](poultry/chicken-hotpot.zh.md) |
 | Chicken | Soy Sauce Chicken | [English](poultry/soy-sauce-chicken.en.md) / [中文](poultry/soy-sauce-chicken.zh.md) |
 | Chicken | Mok's Herbal Chicken Pot | [English](poultry/mok-chicken-pot.en.md) / [中文](poultry/mok-chicken-pot.zh.md) |
