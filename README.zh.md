@@ -9,7 +9,7 @@
 | 分類 | 菜式 | 食譜 |
 |---|---|---|
 | 湯 | 參雞湯 | [中文](soups/samgyetang.zh.md) / [English](soups/samgyetang.en.md) |
-| 雞肉 | 雞煲 | [中文](poultry/chicken-hotpot.zh.md) / [English](poultry/chicken-hotpot.en.md) |
+| 雞肉 | 重慶辣雞煲 | [中文](poultry/chicken-hotpot.zh.md) / [English](poultry/chicken-hotpot.en.md) |
 | 雞肉 | 豉油雞 | [中文](poultry/soy-sauce-chicken.zh.md) / [English](poultry/soy-sauce-chicken.en.md) |
 | 雞肉 | 莫氏雞煲 | [中文](poultry/mok-chicken-pot.zh.md) / [English](poultry/mok-chicken-pot.en.md) |
 | 牛肉 | 黑椒薯仔牛柳粒 | [中文](beef/potato-beef-cubes.zh.md) / [English](beef/potato-beef-cubes.en.md) |

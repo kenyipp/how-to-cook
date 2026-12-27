@@ -1,4 +1,4 @@
-# Chicken Hot Pot
+# Chongqing Spicy Chicken Pot
 
 English | [中文](chicken-hotpot.zh.md)
 

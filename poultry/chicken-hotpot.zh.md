@@ -1,4 +1,4 @@
-# 雞煲
+# 重慶辣雞煲
 
 [English](chicken-hotpot.en.md) | 中文
 
