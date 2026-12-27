@@ -16,7 +16,7 @@ export function TimerBar({ lang }: { lang: Lang }) {
   }
 
   return (
-    <ul className="max-h-[40dvh] overflow-y-auto border-b border-line bg-card shadow-[0_8px_24px_var(--shadow)]">
+    <ul className="max-h-[40dvh] overflow-y-auto border-b border-line bg-bg shadow-[0_8px_24px_var(--shadow)]">
       {timers.map((timer) => {
         const { id, label } = timer;
         const done = isDone({ timer, now });
