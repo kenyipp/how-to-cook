@@ -1,15 +1,18 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { Suspense, useRef } from 'react';
 
 import { DishImage } from '@/components/DishImage';
+import { Pagination } from '@/components/Pagination';
 import { filterCards } from '@/lib/filterCards';
 import { CATEGORIES, UI } from '@/lib/i18n';
 import type { Category, Lang } from '@/lib/i18n';
 import { INGREDIENTS } from '@/lib/ingredients';
 import type { IngredientId } from '@/lib/ingredients';
+import { paginate } from '@/lib/paginate';
 import type { RecipeCard } from '@/lib/recipes';
+import { AddressWatcher, useBrowseState } from '@/lib/useBrowseState';
 
 interface RecipeBrowserProps {
   cards: RecipeCard[];
@@ -17,15 +20,19 @@ interface RecipeBrowserProps {
 }
 
 export function RecipeBrowser({ cards, lang }: RecipeBrowserProps) {
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<Category | null>(null);
-
-  const [picked, setPicked] = useState<IngredientId[]>([]);
+  const { state, setFilters, setPage } = useBrowseState();
+  const { query, category, picked } = state;
+  const list = useRef<HTMLUListElement>(null);
 
   const text = UI[lang];
   const visible = filterCards({ cards, query, category, picked });
+  const { items, page, pageCount } = paginate({ items: visible, page: state.page });
   const toggle = (id: IngredientId) =>
-    setPicked((current) => (current.includes(id) ? current.filter((value) => value !== id) : [...current, id]));
+    setFilters({ picked: picked.includes(id) ? picked.filter((value) => value !== id) : [...picked, id] });
+  const openPage = (next: number) => {
+    setPage(next);
+    list.current?.scrollIntoView({ block: 'start' });
+  };
   const options: { value: Category | null; label: string }[] = [
     { value: null, label: text.all },
     ...CATEGORIES.map((value) => ({ value, label: text.categories[value] })),
@@ -33,10 +40,13 @@ export function RecipeBrowser({ cards, lang }: RecipeBrowserProps) {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <AddressWatcher />
+      </Suspense>
       <input
         type="search"
         value={query}
-        onChange={(event) => setQuery(event.target.value)}
+        onChange={(event) => setFilters({ query: event.target.value })}
         aria-label={text.searchLabel}
         placeholder={text.searchPlaceholder}
         className="w-full rounded-full border border-line bg-card px-6 py-4 text-base shadow-[0_8px_24px_var(--shadow)] placeholder:text-muted"
@@ -48,7 +58,7 @@ export function RecipeBrowser({ cards, lang }: RecipeBrowserProps) {
             key={label}
             type="button"
             aria-pressed={category === value}
-            onClick={() => setCategory(value)}
+            onClick={() => setFilters({ category: value })}
             className="cursor-pointer rounded-full border border-line bg-card px-4 py-2 text-sm aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-bg"
           >
             {label}
@@ -62,7 +72,7 @@ export function RecipeBrowser({ cards, lang }: RecipeBrowserProps) {
             {text.pickerTitle}
           </h2>
           {picked.length > 0 ? (
-            <button type="button" onClick={() => setPicked([])} className="cursor-pointer text-sm text-accent underline">
+            <button type="button" onClick={() => setFilters({ picked: [] })} className="cursor-pointer text-sm text-accent underline">
               {text.clear}
             </button>
           ) : null}
@@ -88,8 +98,8 @@ export function RecipeBrowser({ cards, lang }: RecipeBrowserProps) {
         {visible.length === 0 ? text.noResults : null}
       </p>
 
-      <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((card) => (
+      <ul ref={list} className="mt-8 grid scroll-mt-6 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((card) => (
           <li key={card.slug}>
             <Link
               href={`/${lang}/recipes/${card.slug}`}
@@ -121,6 +131,8 @@ export function RecipeBrowser({ cards, lang }: RecipeBrowserProps) {
           </li>
         ))}
       </ul>
+
+      <Pagination lang={lang} page={page} pageCount={pageCount} onChange={openPage} />
     </>
   );
 }

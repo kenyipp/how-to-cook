@@ -25,6 +25,9 @@ export interface UiText {
   searchPlaceholder: string;
   all: string;
   noResults: string;
+  pagination: string;
+  previousPage: string;
+  nextPage: string;
   back: string;
   viewSource: string;
   guideNote: string;
@@ -79,6 +82,9 @@ export const UI: Record<Lang, UiText> = {
     searchPlaceholder: 'Dish or ingredient',
     all: 'All',
     noResults: 'No recipes match. Try another word or category.',
+    pagination: 'Pages',
+    previousPage: 'Previous page',
+    nextPage: 'Next page',
     back: 'All recipes',
     viewSource: 'View on GitHub',
     guideNote: 'Times and heat are a guide. Adjust them to your stove and the size of your ingredients.',
@@ -130,6 +136,9 @@ export const UI: Record<Lang, UiText> = {
     searchPlaceholder: '菜名或材料',
     all: '全部',
     noResults: '找不到食譜，試試其他字眼或分類。',
+    pagination: '分頁',
+    previousPage: '上一頁',
+    nextPage: '下一頁',
     back: '所有食譜',
     viewSource: '在 GitHub 查看',
     guideNote: '時間和火候只供參考，請按爐具和食材大小調整。',
