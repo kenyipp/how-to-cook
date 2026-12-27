@@ -29,7 +29,14 @@ export interface UiText {
   viewSource: string;
   guideNote: string;
   inspiredBy: string;
-  switchLabel: string;
+  settings: string;
+  // each language is listed in its own words
+  languageName: string;
+  languageLabel: string;
+  themeLabel: string;
+  themeSystem: string;
+  themeLight: string;
+  themeDark: string;
   ingredientUnit: string;
   stepUnit: string;
   prepTime: string;
@@ -76,7 +83,13 @@ export const UI: Record<Lang, UiText> = {
     viewSource: 'View on GitHub',
     guideNote: 'Times and heat are a guide. Adjust them to your stove and the size of your ingredients.',
     inspiredBy: 'Inspired by',
-    switchLabel: '中文',
+    settings: 'Settings',
+    languageName: 'English',
+    languageLabel: 'Language',
+    themeLabel: 'Appearance',
+    themeSystem: 'Same as device',
+    themeLight: 'Light',
+    themeDark: 'Dark',
     ingredientUnit: 'ingredients',
     stepUnit: 'steps',
     prepTime: 'Prep about',
@@ -121,7 +134,13 @@ export const UI: Record<Lang, UiText> = {
     viewSource: '在 GitHub 查看',
     guideNote: '時間和火候只供參考，請按爐具和食材大小調整。',
     inspiredBy: '靈感來自',
-    switchLabel: 'English',
+    settings: '設定',
+    languageName: '中文',
+    languageLabel: '語言',
+    themeLabel: '外觀',
+    themeSystem: '跟隨裝置',
+    themeLight: '淺色',
+    themeDark: '深色',
     ingredientUnit: '項材料',
     stepUnit: '個步驟',
     prepTime: '準備約',

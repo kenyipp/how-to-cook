@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 
-import { LanguageSwitch } from '@/components/LanguageSwitch';
 import { ServiceWorker } from '@/components/ServiceWorker';
+import { SettingsLink } from '@/components/SettingsLink';
+import { ThemeSync } from '@/components/ThemeSync';
 import { TimerAlarm } from '@/components/TimerAlarm';
 import { TimerBar } from '@/components/TimerBar';
 import { isLang, LANGS, UI } from '@/lib/i18n';
 import { SITE_URL } from '@/lib/seo';
+import { THEME_COLORS, THEME_SCRIPT } from '@/lib/theme';
 
 import '../globals.css';
 
@@ -19,11 +21,10 @@ interface LayoutProps {
 
 export const dynamicParams = false;
 
-// matches --bg in globals.css
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#faf7f2' },
-    { media: '(prefers-color-scheme: dark)', color: '#17140f' },
+    { media: '(prefers-color-scheme: light)', color: THEME_COLORS.light },
+    { media: '(prefers-color-scheme: dark)', color: THEME_COLORS.dark },
   ],
 };
 
@@ -55,9 +56,13 @@ export default async function RootLayout({ children, params }: LayoutProps) {
   const text = UI[lang];
 
   return (
-    <html lang={text.htmlLang}>
+    <html lang={text.htmlLang} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-dvh font-sans antialiased">
         <ServiceWorker />
+        <ThemeSync />
         <TimerAlarm />
         <div className="sticky top-0 z-10">
           <TimerBar lang={lang} />
@@ -67,7 +72,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
             <Link href={`/${lang}`} className="text-lg font-bold">
               {text.siteTitle}
             </Link>
-            <LanguageSwitch lang={lang} />
+            <SettingsLink lang={lang} />
           </header>
           <main>{children}</main>
           <footer className="mt-16 border-t border-line py-8 text-sm text-muted">

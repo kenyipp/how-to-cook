@@ -18,8 +18,9 @@
   --tint-eggs: #ffd9a8;
 }
 
+/* the dark values are written twice: once for the device setting, once for a choice made on the settings page */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #17140f;
     --card: #211d17;
     --ink: #f3ede3;
@@ -35,6 +36,28 @@
     --tint-seafood: #1d3f42;
     --tint-eggs: #52351a;
   }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17140f;
+  --card: #211d17;
+  --ink: #f3ede3;
+  --muted: #b0a696;
+  --line: #38322a;
+  --accent: #f08a5d;
+  --shadow: rgb(0 0 0 / 0.45);
+  --tint-soups: #4a3c17;
+  --tint-poultry: #4d3020;
+  --tint-beef: #4a2421;
+  --tint-lamb: #3d2b42;
+  --tint-pork: #2f3d1f;
+  --tint-seafood: #1d3f42;
+  --tint-eggs: #52351a;
 }
 
 @theme inline {

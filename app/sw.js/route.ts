@@ -11,7 +11,10 @@ const IMAGE_WIDTH = 828;
 
 export function GET() {
   const slugs = [undefined, ...CATALOG.map(({ slug }) => slug)];
-  const pages = slugs.flatMap((slug) => LANGS.map((lang) => getPagePath({ lang, slug })));
+  const pages = [
+    ...slugs.flatMap((slug) => LANGS.map((lang) => getPagePath({ lang, slug }))),
+    ...LANGS.map((lang) => `/${lang}/settings`),
+  ];
   const images = CATALOG.flatMap((entry) => {
     const photo = getPhoto(entry);
     return photo ? [`/_next/image?url=${encodeURIComponent(photo.src)}&w=${IMAGE_WIDTH}&q=75`] : [];
