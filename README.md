@@ -42,3 +42,17 @@ Each deploy also builds [`/app/v1/recipes.json`](https://cook.kenyip.cc/app/v1/r
 ## Inspiration
 
 Inspired by [HowToCook](https://github.com/Anduin2017/HowToCook), a programmer's guide to cooking at home.
+
+## Mobile app
+
+`mobile/` is an Expo app for iPhone and Android with its own dependencies. It shares the plain logic in `shared/` with the website and downloads the recipes from the feed above. A copy of the feed is built in, so it opens with no connection.
+
+```bash
+cd mobile
+npm ci
+npm run feed   # refresh the built-in copy before a release
+npm test && npm run typecheck
+npm run ios    # or: npm run android
+```
+
+Timers ring only while the app is open.

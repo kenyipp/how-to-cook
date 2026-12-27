@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 import { CATALOG } from '@/lib/catalog';
-import { LANGS } from '@/lib/i18n';
+import { LANGS } from '@/shared/i18n';
 import { absoluteUrl, getLanguageLinks, getPagePath } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {

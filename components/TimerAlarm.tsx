@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 
 import { ringAlarm, unlockAlarm } from '@/lib/alarm';
-import { isDone } from '@/lib/timers';
+import { isDone } from '@/shared/timers';
 import { useTimers } from '@/lib/useTimers';
 
 const RING_EVERY = 2000;

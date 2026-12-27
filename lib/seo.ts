@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 
 import type { CatalogEntry } from './catalog';
-import { CUISINES, LANGS, UI } from './i18n';
-import type { Lang } from './i18n';
+import { CUISINES, LANGS, UI } from '../shared/i18n';
+import type { Lang } from '../shared/i18n';
 import { INGREDIENTS } from './ingredients';
-import { getStepName } from './parseRecipe';
-import type { Recipe, Step } from './parseRecipe';
+import { getStepName } from '../shared/parseRecipe';
+import type { Recipe, Step } from '../shared/parseRecipe';
 import { getCounts } from './recipes';
 import type { Photo } from './recipes';
 

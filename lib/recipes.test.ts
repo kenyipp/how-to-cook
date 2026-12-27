@@ -4,9 +4,9 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { CATALOG } from './catalog';
-import { CATEGORIES, LANGS } from './i18n';
+import { CATEGORIES, LANGS } from '../shared/i18n';
 import { INGREDIENTS } from './ingredients';
-import type { Section } from './parseRecipe';
+import type { Section } from '../shared/parseRecipe';
 import { getCards, getPhoto, getRecipe } from './recipes';
 
 function sizeOf(section: Section): number {

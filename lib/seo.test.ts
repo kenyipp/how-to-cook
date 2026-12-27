@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { CATALOG } from './catalog';
-import { formatMinutes, LANGS } from './i18n';
+import { formatMinutes, LANGS } from '../shared/i18n';
 import { getPhoto, getRecipe } from './recipes';
 import { getLanguageLinks, getRecipeDescription, getRecipeJsonLd } from './seo';
 

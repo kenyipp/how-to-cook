@@ -1,8 +1,8 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 
 import { readStored, writeStored } from './storage';
-import { readTimers } from './timers';
-import type { Timer } from './timers';
+import { readTimers } from '../shared/timers';
+import type { Timer } from '../shared/timers';
 
 const KEY = 'how-to-cook:timers';
 const NONE: Timer[] = [];

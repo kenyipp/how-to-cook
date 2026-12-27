@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { filterCards } from './filterCards';
-import type { IngredientId } from './ingredients';
-import type { RecipeCard } from './recipes';
+import type { IngredientId } from '../lib/ingredients';
+import type { RecipeCard } from '../lib/recipes';
 
 const CARDS: RecipeCard[] = [
   {

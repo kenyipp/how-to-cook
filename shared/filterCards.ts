@@ -1,20 +1,22 @@
-import type { Category } from './i18n';
-import type { IngredientId } from './ingredients';
-import type { RecipeCard } from './recipes';
+export interface FilterableCard {
+  category: string;
+  ingredients: string[];
+  searchText: string;
+}
 
-interface FilterCardsInput {
-  cards: RecipeCard[];
+interface FilterCardsInput<Card> {
+  cards: Card[];
   query: string;
-  category: Category | null;
-  picked: IngredientId[];
+  category: string | null;
+  picked: string[];
 }
 
 // 番茄 and 蕃茄 are two common spellings of tomato
 const normalize = (text: string) => text.toLowerCase().replaceAll('番茄', '蕃茄');
 
-export function filterCards({ cards, query, category, picked }: FilterCardsInput): RecipeCard[] {
+export function filterCards<Card extends FilterableCard>({ cards, query, category, picked }: FilterCardsInput<Card>): Card[] {
   const words = normalize(query).split(/\s+/).filter(Boolean);
-  const matchCount = (card: RecipeCard) => card.ingredients.filter((id) => picked.includes(id)).length;
+  const matchCount = (card: Card) => card.ingredients.filter((id) => picked.includes(id)).length;
 
   const matches = cards.filter((card) => {
     if (category && card.category !== category) {

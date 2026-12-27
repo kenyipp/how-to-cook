@@ -1,34 +1,12 @@
 import { CATALOG } from './catalog';
-import type { CatalogEntry } from './catalog';
-import { CATEGORIES, CUISINES, LANGS, UI } from './i18n';
-import type { Category, Cuisine, Lang } from './i18n';
+import { CATEGORIES, CUISINES, LANGS, UI } from '../shared/i18n';
+import type { Cuisine, Lang } from '../shared/i18n';
 import { INGREDIENTS } from './ingredients';
-import type { Ingredient } from './ingredients';
-import type { Recipe } from './parseRecipe';
+import type { AppFeed, Localized } from '../shared/feed';
 import { getPhoto, getRecipe, getSearchText } from './recipes';
 import { absoluteUrl } from './seo';
 
-type Localized<T> = Record<Lang, T>;
-
-export interface AppRecipe extends CatalogEntry {
-  photo: { url: string; isAi: boolean } | null;
-  searchText: string;
-  content: Localized<Recipe>;
-}
-
-/**
- *
- * What the mobile app downloads. Installed apps keep reading the version they were built for,
- * so only add fields here: renaming, removing or changing one needs a new version beside this one.
- * Names of categories, cuisines and ingredients are included so a new one shows without an app update.
- *
- */
-export interface AppFeed {
-  categories: { id: Category; name: Localized<string> }[];
-  cuisines: { id: Cuisine; name: Localized<string> }[];
-  ingredients: Pick<Ingredient, 'id' | 'emoji' | 'name'>[];
-  recipes: AppRecipe[];
-}
+export type { AppFeed, FeedRecipe } from '../shared/feed';
 
 const localize = <T>(get: (lang: Lang) => T) => Object.fromEntries(LANGS.map((lang) => [lang, get(lang)])) as Localized<T>;
 

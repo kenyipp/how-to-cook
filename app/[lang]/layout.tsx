@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { LanguageSwitch } from '@/components/LanguageSwitch';
 import { TimerAlarm } from '@/components/TimerAlarm';
 import { TimerBar } from '@/components/TimerBar';
-import { isLang, LANGS, UI } from '@/lib/i18n';
+import { isLang, LANGS, UI } from '@/shared/i18n';
 import { SITE_URL } from '@/lib/seo';
 
 import '../globals.css';

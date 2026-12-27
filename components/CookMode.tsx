@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { CookSteps } from '@/components/CookSteps';
-import { UI } from '@/lib/i18n';
-import type { Lang } from '@/lib/i18n';
-import type { Recipe } from '@/lib/parseRecipe';
+import { UI } from '@/shared/i18n';
+import type { Lang } from '@/shared/i18n';
+import type { Recipe } from '@/shared/parseRecipe';
 import { readProgress, saveProgress } from '@/lib/progress';
 
 interface CookModeProps {

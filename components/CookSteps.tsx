@@ -6,12 +6,12 @@ import type { KeyboardEvent, TouchEvent } from 'react';
 import { RecipeSection } from '@/components/RecipeSection';
 import { TimerBar } from '@/components/TimerBar';
 import { unlockAlarm } from '@/lib/alarm';
-import { getSwipe } from '@/lib/getSwipe';
-import { formatMinutes, UI } from '@/lib/i18n';
-import type { Lang } from '@/lib/i18n';
-import { getStepName } from '@/lib/parseRecipe';
-import type { Recipe } from '@/lib/parseRecipe';
-import { formatClock, startTimer } from '@/lib/timers';
+import { getSwipe } from '@/shared/getSwipe';
+import { formatMinutes, UI } from '@/shared/i18n';
+import type { Lang } from '@/shared/i18n';
+import { getStepName } from '@/shared/parseRecipe';
+import type { Recipe } from '@/shared/parseRecipe';
+import { formatClock, startTimer } from '@/shared/timers';
 import { updateTimers, useTimers } from '@/lib/useTimers';
 import { useWakeLock } from '@/lib/useWakeLock';
 

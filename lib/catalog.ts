@@ -1,4 +1,4 @@
-import type { Category, Cuisine } from './i18n';
+import type { Category, Cuisine } from '../shared/i18n';
 import type { IngredientId } from './ingredients';
 
 export interface CatalogEntry {

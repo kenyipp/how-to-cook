@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import type { Category } from '@/lib/i18n';
+import type { Category } from '@/shared/i18n';
 import type { Photo } from '@/lib/recipes';
 
 interface DishImageProps {

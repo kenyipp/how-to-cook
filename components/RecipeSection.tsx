@@ -1,4 +1,4 @@
-import type { Section } from '@/lib/parseRecipe';
+import type { Section } from '@/shared/parseRecipe';
 
 function SectionBody({ section }: { section: Section }) {
   switch (section.kind) {

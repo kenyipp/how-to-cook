@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { useState } from 'react';
 
 import { DishImage } from '@/components/DishImage';
-import { filterCards } from '@/lib/filterCards';
-import { CATEGORIES, UI } from '@/lib/i18n';
-import type { Category, Lang } from '@/lib/i18n';
+import { filterCards } from '@/shared/filterCards';
+import { CATEGORIES, UI } from '@/shared/i18n';
+import type { Category, Lang } from '@/shared/i18n';
 import { INGREDIENTS } from '@/lib/ingredients';
 import type { IngredientId } from '@/lib/ingredients';
 import type { RecipeCard } from '@/lib/recipes';

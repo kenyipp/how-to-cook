@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { UI } from '@/lib/i18n';
-import type { Lang } from '@/lib/i18n';
+import { UI } from '@/shared/i18n';
+import type { Lang } from '@/shared/i18n';
 
 export function LanguageSwitch({ lang }: { lang: Lang }) {
   const pathname = usePathname();

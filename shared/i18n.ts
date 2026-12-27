@@ -54,6 +54,16 @@ export interface UiText {
   stopTimer: string;
   timeUp: string;
   screenMaySleep: string;
+  // used by the mobile app
+  noConnection: string;
+  keepAppOpen: string;
+  settings: string;
+  language: string;
+  appearance: string;
+  matchPhone: string;
+  light: string;
+  dark: string;
+  version: string;
   categories: Record<Category, string>;
 }
 
@@ -98,6 +108,15 @@ export const UI: Record<Lang, UiText> = {
     stopTimer: 'Stop',
     timeUp: 'Time is up. Check the food before you go on.',
     screenMaySleep: 'This browser cannot keep the screen on, so it may turn off.',
+    noConnection: 'No connection',
+    keepAppOpen: 'Keep the app open to hear the timer.',
+    settings: 'Settings',
+    language: 'Language',
+    appearance: 'Appearance',
+    matchPhone: 'Match phone',
+    light: 'Light',
+    dark: 'Dark',
+    version: 'Version',
     categories: { soups: 'Soup', poultry: 'Chicken', beef: 'Beef', lamb: 'Lamb', pork: 'Pork', seafood: 'Seafood', eggs: 'Eggs' },
   },
   zh: {
@@ -140,6 +159,15 @@ export const UI: Record<Lang, UiText> = {
     stopTimer: '停止',
     timeUp: '時間到，請先檢查熟度再繼續。',
     screenMaySleep: '這個瀏覽器不能保持螢幕長開，螢幕可能會自動關上。',
+    noConnection: '沒有網絡連線',
+    keepAppOpen: '請保持程式開啟，才聽到計時器響聲。',
+    settings: '設定',
+    language: '語言',
+    appearance: '外觀',
+    matchPhone: '跟隨手機',
+    light: '淺色',
+    dark: '深色',
+    version: '版本',
     categories: { soups: '湯', poultry: '雞肉', beef: '牛肉', lamb: '羊肉', pork: '豬肉', seafood: '海鮮', eggs: '蛋' },
   },
 };

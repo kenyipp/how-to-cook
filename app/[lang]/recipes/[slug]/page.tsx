@@ -7,7 +7,7 @@ import { DishImage } from '@/components/DishImage';
 import { JsonLd } from '@/components/JsonLd';
 import { RecipeSection } from '@/components/RecipeSection';
 import { CATALOG } from '@/lib/catalog';
-import { formatMinutes, isLang, UI } from '@/lib/i18n';
+import { formatMinutes, isLang, UI } from '@/shared/i18n';
 import { getCounts, getPhoto, getRecipe, getRecipePath } from '@/lib/recipes';
 import { getPageMetadata, getRecipeDescription, getRecipeJsonLd } from '@/lib/seo';
 

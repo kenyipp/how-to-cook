@@ -1,4 +1,4 @@
-import type { Lang } from './i18n';
+import type { Lang } from '../shared/i18n';
 
 export type IngredientId =
   | 'chicken'

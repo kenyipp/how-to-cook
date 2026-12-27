@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 
 import { JsonLd } from '@/components/JsonLd';
 import { RecipeBrowser } from '@/components/RecipeBrowser';
-import { isLang, UI } from '@/lib/i18n';
+import { isLang, UI } from '@/shared/i18n';
 import { getCards } from '@/lib/recipes';
 import { getHomeJsonLd, getPageMetadata } from '@/lib/seo';
 

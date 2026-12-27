@@ -1,8 +1,8 @@
 'use client';
 
-import { UI } from '@/lib/i18n';
-import type { Lang } from '@/lib/i18n';
-import { addMinute, formatClock, isDone, stopTimer } from '@/lib/timers';
+import { UI } from '@/shared/i18n';
+import type { Lang } from '@/shared/i18n';
+import { addMinute, formatClock, isDone, stopTimer } from '@/shared/timers';
 import { updateTimers, useTimers } from '@/lib/useTimers';
 
 const BUTTON = 'min-h-11 shrink-0 cursor-pointer rounded-full border border-current px-4 text-sm font-semibold';

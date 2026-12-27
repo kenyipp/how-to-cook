@@ -4,10 +4,10 @@ import path from 'node:path';
 
 import { CATALOG } from './catalog';
 import type { CatalogEntry } from './catalog';
-import { LANGS } from './i18n';
-import type { Lang } from './i18n';
-import { parseRecipe } from './parseRecipe';
-import type { Recipe } from './parseRecipe';
+import { LANGS } from '../shared/i18n';
+import type { Lang } from '../shared/i18n';
+import { parseRecipe } from '../shared/parseRecipe';
+import type { Recipe } from '../shared/parseRecipe';
 
 export interface Photo {
   src: string;
