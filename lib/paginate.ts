@@ -1,5 +1,7 @@
 // 9 fills whole rows with one or three cards across
 export const PAGE_SIZE = 9;
+// one card across, so fewer of them to scroll past
+export const PHONE_PAGE_SIZE = 6;
 
 interface PaginateInput<T> {
   items: T[];

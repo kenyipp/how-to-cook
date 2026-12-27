@@ -13,6 +13,7 @@ import type { IngredientId } from '@/lib/ingredients';
 import { paginate } from '@/lib/paginate';
 import type { RecipeCard } from '@/lib/recipes';
 import { AddressWatcher, useBrowseState } from '@/lib/useBrowseState';
+import { usePageSize } from '@/lib/usePageSize';
 
 interface RecipeBrowserProps {
   cards: RecipeCard[];
@@ -23,10 +24,11 @@ export function RecipeBrowser({ cards, lang }: RecipeBrowserProps) {
   const { state, setFilters, setPage } = useBrowseState();
   const { query, category, picked } = state;
   const list = useRef<HTMLUListElement>(null);
+  const size = usePageSize();
 
   const text = UI[lang];
   const visible = filterCards({ cards, query, category, picked });
-  const { items, page, pageCount } = paginate({ items: visible, page: state.page });
+  const { items, page, pageCount } = paginate({ items: visible, page: state.page, size });
   const toggle = (id: IngredientId) =>
     setFilters({ picked: picked.includes(id) ? picked.filter((value) => value !== id) : [...picked, id] });
   const openPage = (next: number) => {
