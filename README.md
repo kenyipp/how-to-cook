@@ -13,6 +13,7 @@ Website: https://cook.kenyip.cc
 | Chicken | Chongqing Spicy Chicken Pot | [English](poultry/chicken-hotpot.en.md) / [中文](poultry/chicken-hotpot.zh.md) |
 | Chicken | Soy Sauce Chicken | [English](poultry/soy-sauce-chicken.en.md) / [中文](poultry/soy-sauce-chicken.zh.md) |
 | Chicken | Mok's Herbal Chicken Pot | [English](poultry/mok-chicken-pot.en.md) / [中文](poultry/mok-chicken-pot.zh.md) |
+| Chicken | Cotton Chicken (Steamed Chicken with Fish Maw) | [English](poultry/fish-maw-steamed-chicken.en.md) / [中文](poultry/fish-maw-steamed-chicken.zh.md) |
 | Beef | Black Pepper Beef with Potatoes | [English](beef/potato-beef-cubes.en.md) / [中文](beef/potato-beef-cubes.zh.md) |
 | Beef | Beef Brisket Stewed with Red Wine and Tomatoes | [English](beef/red-wine-beef-brisket.en.md) / [中文](beef/red-wine-beef-brisket.zh.md) |
 | Lamb | Lamb Brisket Clay Pot | [English](lamb/lamb-brisket-pot.en.md) / [中文](lamb/lamb-brisket-pot.zh.md) |
