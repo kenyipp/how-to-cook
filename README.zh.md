@@ -10,6 +10,7 @@
 |---|---|---|
 | 湯 | 參雞湯 | [中文](soups/samgyetang.zh.md) / [English](soups/samgyetang.en.md) |
 | 湯 | 胡椒豬肚雞湯 | [中文](soups/pepper-pork-stomach-chicken-soup.zh.md) / [English](soups/pepper-pork-stomach-chicken-soup.en.md) |
+| 湯 | 猴頭菇蟲草花玉竹瘦肉湯 | [中文](soups/lions-mane-cordyceps-pork-soup.zh.md) / [English](soups/lions-mane-cordyceps-pork-soup.en.md) |
 | 雞肉 | 重慶辣雞煲 | [中文](poultry/chicken-hotpot.zh.md) / [English](poultry/chicken-hotpot.en.md) |
 | 雞肉 | 豉油雞 | [中文](poultry/soy-sauce-chicken.zh.md) / [English](poultry/soy-sauce-chicken.en.md) |
 | 雞肉 | 莫氏雞煲 | [中文](poultry/mok-chicken-pot.zh.md) / [English](poultry/mok-chicken-pot.en.md) |
