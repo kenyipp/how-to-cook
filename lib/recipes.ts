@@ -60,7 +60,7 @@ export function getPhoto({ slug, read = readPhoto }: { slug: string; read?: (nam
   return null;
 }
 
-function getSearchText(entry: CatalogEntry): string {
+export function getSearchText(entry: CatalogEntry): string {
   return LANGS.flatMap((lang) => {
     const { title, sections } = getRecipe({ entry, lang });
     const ingredients = sections.flatMap((section) => {

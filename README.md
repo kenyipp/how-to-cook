@@ -35,6 +35,10 @@ npm install
 npm run dev
 ```
 
+## Recipes for the mobile app
+
+Each deploy also builds [`/app/v1/recipes.json`](https://cook.kenyip.cc/app/v1/recipes.json): every dish in both languages, with its timers and picture. Only add fields to it. A change that would break installed apps goes in a new `v2` beside it.
+
 ## Inspiration
 
 Inspired by [HowToCook](https://github.com/Anduin2017/HowToCook), a programmer's guide to cooking at home.
