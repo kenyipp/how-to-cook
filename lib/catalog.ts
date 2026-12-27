@@ -17,6 +17,7 @@ export const CATALOG: CatalogEntry[] = [
   { slug: 'samgyetang', category: 'soups', cuisine: 'korean', emoji: '🍲', prepMinutes: 15, cookMinutes: 100, ingredients: ['chicken'] },
   { slug: 'pepper-pork-stomach-chicken-soup', category: 'soups', cuisine: 'cantonese', emoji: '🥣', prepMinutes: 30, cookMinutes: 130, ingredients: ['pork', 'chicken'] },
   { slug: 'lions-mane-cordyceps-pork-soup', category: 'soups', cuisine: 'cantonese', emoji: '🍄', prepMinutes: 35, cookMinutes: 95, ingredients: ['pork'] },
+  { slug: 'dendrobium-ginseng-pork-bone-soup', category: 'soups', cuisine: 'cantonese', emoji: '🌱', prepMinutes: 35, cookMinutes: 95, ingredients: ['pork'] },
   { slug: 'chicken-hotpot', category: 'poultry', cuisine: 'chinese', emoji: '🐔', prepMinutes: 45, cookMinutes: 40, ingredients: ['chicken', 'onion'] },
   { slug: 'soy-sauce-chicken', category: 'poultry', cuisine: 'cantonese', emoji: '🐥', prepMinutes: 30, cookMinutes: 75, ingredients: ['chicken'] },
   { slug: 'mok-chicken-pot', category: 'poultry', cuisine: 'cantonese', emoji: '🌿', prepMinutes: 130, cookMinutes: 85, ingredients: ['chicken'] },
