@@ -83,7 +83,8 @@ export function getCounts({ sections }: Recipe): { ingredientCount: number; step
 }
 
 export function getCards({ lang }: { lang: Lang }): RecipeCard[] {
-  return CATALOG.map((entry) => {
+  // the sort is stable, so dishes added together keep their catalog order
+  return CATALOG.toSorted((a, b) => Date.parse(b.added) - Date.parse(a.added)).map((entry) => {
     const recipe = getRecipe({ entry, lang });
     return {
       ...entry,

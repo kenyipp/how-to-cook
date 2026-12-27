@@ -94,6 +94,14 @@ describe('ingredient tags', () => {
 });
 
 describe('getCards', () => {
+  it('lists the newest dishes first', () => {
+    const times = getCards({ lang: 'zh' }).map(({ added }) => Date.parse(added));
+
+    expect(times).toEqual([...times].sort((a, b) => b - a));
+    // a mistyped date is not a number and would pass the line above
+    expect(times.every(Number.isFinite)).toBe(true);
+  });
+
   it('returns one card per dish, titled in the requested language', () => {
     const cards = getCards({ lang: 'zh' });
 

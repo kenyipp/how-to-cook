@@ -7,6 +7,7 @@ import type { RecipeCard } from './recipes';
 const CARDS: RecipeCard[] = [
   {
     slug: 'tomato-egg',
+    added: '2026-12-25T19:19:36-05:00',
     category: 'eggs',
     cuisine: 'chinese',
     emoji: '🍅',
@@ -21,6 +22,7 @@ const CARDS: RecipeCard[] = [
   },
   {
     slug: 'chicken-hotpot',
+    added: '2026-12-25T19:19:36-05:00',
     category: 'poultry',
     cuisine: 'chinese',
     emoji: '🐔',
