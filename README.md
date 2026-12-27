@@ -12,6 +12,7 @@ Website: https://cook.kenyip.cc
 | Soup | White Pepper Pork Stomach and Chicken Soup | [English](soups/pepper-pork-stomach-chicken-soup.en.md) / [中文](soups/pepper-pork-stomach-chicken-soup.zh.md) |
 | Soup | Lion's Mane Mushroom, Cordyceps Flower and Pork Soup | [English](soups/lions-mane-cordyceps-pork-soup.en.md) / [中文](soups/lions-mane-cordyceps-pork-soup.zh.md) |
 | Soup | Dendrobium, American Ginseng and Pork Bone Soup | [English](soups/dendrobium-ginseng-pork-bone-soup.en.md) / [中文](soups/dendrobium-ginseng-pork-bone-soup.zh.md) |
+| Soup | Corn, Carrot, Dried Scallop and Pork Bone Soup | [English](soups/corn-carrot-scallop-pork-soup.en.md) / [中文](soups/corn-carrot-scallop-pork-soup.zh.md) |
 | Chicken | Chongqing Spicy Chicken Pot | [English](poultry/chicken-hotpot.en.md) / [中文](poultry/chicken-hotpot.zh.md) |
 | Chicken | Soy Sauce Chicken | [English](poultry/soy-sauce-chicken.en.md) / [中文](poultry/soy-sauce-chicken.zh.md) |
 | Chicken | Mok's Herbal Chicken Pot | [English](poultry/mok-chicken-pot.en.md) / [中文](poultry/mok-chicken-pot.zh.md) |
