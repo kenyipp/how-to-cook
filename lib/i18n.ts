@@ -1,7 +1,7 @@
 export const LANGS = ['en', 'zh'] as const;
 export type Lang = (typeof LANGS)[number];
 
-export const CATEGORIES = ['soups', 'poultry', 'beef', 'lamb', 'pork', 'seafood', 'eggs'] as const;
+export const CATEGORIES = ['soups', 'poultry', 'beef', 'lamb', 'pork', 'seafood', 'eggs', 'drinks'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 export const CUISINES = {
@@ -10,6 +10,7 @@ export const CUISINES = {
   cantonese: { en: 'Cantonese', zh: '粵菜' },
   hongKong: { en: 'Hong Kong', zh: '港式' },
   thai: { en: 'Thai', zh: '泰國菜' },
+  french: { en: 'French', zh: '法國菜' },
 };
 export type Cuisine = keyof typeof CUISINES;
 
@@ -75,7 +76,7 @@ export const UI: Record<Lang, UiText> = {
     htmlLang: 'en',
     siteTitle: 'How to Cook',
     homeTitle: 'How to Cook: Home Cooking Recipes',
-    homeDescription: 'Home cooking recipes in English and Chinese, with step-by-step method and tips: soups, chicken, beef, lamb, pork, seafood and eggs.',
+    homeDescription: 'Home cooking recipes in English and Chinese, with step-by-step method and tips: soups, chicken, beef, lamb, pork, seafood, eggs and drinks.',
     recipeTitleSuffix: ' Recipe',
     tagline: 'My own home cooking, in English and Chinese.',
     searchLabel: 'Search recipes',
@@ -123,13 +124,13 @@ export const UI: Record<Lang, UiText> = {
     install: 'Install',
     installOffer: 'Add the recipes to your home screen. They work without a connection too.',
     installIos: 'To keep the recipes on your phone, tap Share, then Add to Home Screen. They work without a connection too.',
-    categories: { soups: 'Soup', poultry: 'Chicken', beef: 'Beef', lamb: 'Lamb', pork: 'Pork', seafood: 'Seafood', eggs: 'Eggs' },
+    categories: { soups: 'Soup', poultry: 'Chicken', beef: 'Beef', lamb: 'Lamb', pork: 'Pork', seafood: 'Seafood', eggs: 'Eggs', drinks: 'Drinks' },
   },
   zh: {
     htmlLang: 'zh-Hant-HK',
     siteTitle: '巧煮意',
     homeTitle: '巧煮意：家常菜做法',
-    homeDescription: '中英文家常菜食譜，附詳細步驟和提示：湯、雞、牛肉、羊肉、豬肉、海鮮和蛋。',
+    homeDescription: '中英文家常菜食譜，附詳細步驟和提示：湯、雞、牛肉、羊肉、豬肉、海鮮、蛋和飲品。',
     recipeTitleSuffix: '做法',
     tagline: '我自己的家常菜，中英文版本。',
     searchLabel: '搜尋食譜',
@@ -177,7 +178,7 @@ export const UI: Record<Lang, UiText> = {
     install: '安裝',
     installOffer: '將食譜加到主畫面，沒有網絡也可以看。',
     installIos: '按「分享」，再按「加入主畫面」，沒有網絡也可以看食譜。',
-    categories: { soups: '湯', poultry: '雞肉', beef: '牛肉', lamb: '羊肉', pork: '豬肉', seafood: '海鮮', eggs: '蛋' },
+    categories: { soups: '湯', poultry: '雞肉', beef: '牛肉', lamb: '羊肉', pork: '豬肉', seafood: '海鮮', eggs: '蛋', drinks: '飲品' },
   },
 };
 

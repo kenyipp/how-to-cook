@@ -23,6 +23,7 @@ Website: https://cook.kenyip.cc
 | Pork | Pork Lettuce Wraps | [English](pork/pork-lettuce-wraps.en.md) / [中文](pork/pork-lettuce-wraps.zh.md) |
 | Seafood | Tom Yum Prawn and Glass Noodle Pot | [English](seafood/tom-yum-prawn-glass-noodles.en.md) / [中文](seafood/tom-yum-prawn-glass-noodles.zh.md) |
 | Eggs | Tomato and Egg Stir-fry | [English](eggs/tomato-egg.en.md) / [中文](eggs/tomato-egg.zh.md) |
+| Drinks | Coriander and Elderflower Cocktail | [English](drinks/coriander-elderflower-cocktail.en.md) / [中文](drinks/coriander-elderflower-cocktail.zh.md) |
 
 Times and heat are a guide. Adjust them to your stove and the size of your ingredients.
 

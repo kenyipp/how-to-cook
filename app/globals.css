@@ -16,6 +16,7 @@
   --tint-pork: #dbe8c4;
   --tint-seafood: #c9e4e4;
   --tint-eggs: #ffd9a8;
+  --tint-drinks: #d6def6;
 }
 
 /* the dark values are written twice: once for the device setting, once for a choice made on the settings page */
@@ -35,6 +36,7 @@
     --tint-pork: #2f3d1f;
     --tint-seafood: #1d3f42;
     --tint-eggs: #52351a;
+    --tint-drinks: #25304f;
   }
 }
 
@@ -58,6 +60,7 @@
   --tint-pork: #2f3d1f;
   --tint-seafood: #1d3f42;
   --tint-eggs: #52351a;
+  --tint-drinks: #25304f;
 }
 
 @theme inline {
@@ -78,6 +81,7 @@
 [data-category="pork"] { --tint: var(--tint-pork); }
 [data-category="seafood"] { --tint: var(--tint-seafood); }
 [data-category="eggs"] { --tint: var(--tint-eggs); }
+[data-category="drinks"] { --tint: var(--tint-drinks); }
 
 .tinted {
   background: radial-gradient(circle at 30% 20%, var(--card), var(--tint) 75%);
