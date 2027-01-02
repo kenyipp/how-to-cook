@@ -24,6 +24,7 @@
 | 海鮮 | 冬蔭粉絲蝦煲 | [中文](seafood/tom-yum-prawn-glass-noodles.zh.md) / [English](seafood/tom-yum-prawn-glass-noodles.en.md) |
 | 蛋 | 蕃茄炒蛋 | [中文](eggs/tomato-egg.zh.md) / [English](eggs/tomato-egg.en.md) |
 | 飲品 | 芫荽接骨木花雞尾酒 | [中文](drinks/coriander-elderflower-cocktail.zh.md) / [English](drinks/coriander-elderflower-cocktail.en.md) |
+| 飲品 | Mojito 薄荷青檸雞尾酒 | [中文](drinks/mojito.zh.md) / [English](drinks/mojito.en.md) |
 
 時間和火候只供參考，請按爐具和食材大小調整。
 

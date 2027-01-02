@@ -32,4 +32,5 @@ export const CATALOG: CatalogEntry[] = [
   { slug: 'tom-yum-prawn-glass-noodles', category: 'seafood', added: '2026-12-26T17:36:32-05:00', cuisine: 'thai', emoji: '🦐', prepMinutes: 25, cookMinutes: 30, ingredients: ['prawn', 'pork'] },
   { slug: 'tomato-egg', category: 'eggs', added: '2026-12-25T19:19:36-05:00', cuisine: 'chinese', emoji: '🍅', prepMinutes: 10, cookMinutes: 15, ingredients: ['egg', 'tomato'] },
   { slug: 'coriander-elderflower-cocktail', category: 'drinks', added: '2026-12-29T22:39:10-05:00', cuisine: 'french', emoji: '🍸', prepMinutes: 15, cookMinutes: 5, ingredients: [] },
+  { slug: 'mojito', category: 'drinks', added: '2027-01-02T01:31:55-05:00', cuisine: 'cuban', emoji: '🍹', prepMinutes: 10, cookMinutes: 5, ingredients: [] },
 ];

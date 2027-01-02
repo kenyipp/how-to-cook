@@ -11,6 +11,7 @@ export const CUISINES = {
   hongKong: { en: 'Hong Kong', zh: '港式' },
   thai: { en: 'Thai', zh: '泰國菜' },
   french: { en: 'French', zh: '法國菜' },
+  cuban: { en: 'Cuban', zh: '古巴菜' },
 };
 export type Cuisine = keyof typeof CUISINES;
 
